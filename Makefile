@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/16 16:29:00 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/16 18:04:30 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -81,7 +81,7 @@ LIBFT_NAME := $(LIBFT_DIR)libft.a
 # --------- PROJECT VARIABLES ---------
 NAME := so_long
 HEADER := so_long.h
-SRC := main.c utils.c stack_utils.c operations.c sort.c
+SRC := so_long.c
 
 
 # -------------- RECIPES --------------
@@ -104,7 +104,7 @@ clean:
 	$(RM) $(OBJ)
 	$(RM) $(OBJ_DIR)
 	@$(MAKE) $@ -C $(LIBFT_DIR)
-	@echo -e "$(FG_RED)Clean:\t\t $(FG_WHITE)so_long object files$(RESET) have been deleted."
+	@echo -e "$(FG_RED)Clean:\t\t $(FG_WHITE)$(NAME) object files$(RESET) have been deleted."
 
 fclean: clean
 	$(RM) $(NAME)
