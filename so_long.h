@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/17 21:44:20 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/17 21:46:28 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@
 # define ESCAPE_CLOSED_XPM	"assets/sprites/escape-closed.xpm"
 # define COLLECT_XPM		"assets/sprites/collect.xpm"
 # define CAMERA_XPM			"assets/sprites/camera.xpm"
-# define FLOOR_XPM			"assets/sprites/.xpm"
-# define WALL_XPM			"assets/sprites/.xpm"
+# define FLOOR_XPM			"assets/sprites/floor.xpm"
+# define WALL_XPM			"assets/sprites/wall.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
