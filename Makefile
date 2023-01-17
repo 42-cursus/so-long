@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/16 18:04:30 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/17 12:06:52 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -91,11 +91,11 @@ $(NAME): $(LIBFT_NAME) $(OBJ)
 	${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT_NAME)
 	@echo -e "$(BG_LIGHT_GREEN)Compiled:\t$(RESET) $(FG_WHITE)$(UNDERLINE)$(NAME)$(RESET) has been created."
 
-rsc:
-	@$(MAKE) -C $(LIBFT_DIR)
-
 $(OBJ_DIR)%.o : %.c $(HEADER)
 	$(CC) $(CFLAGS) -o $@ -c $<
+
+rsc:
+	@$(MAKE) -C $(LIBFT_DIR)
 
 makefolder :
 	@mkdir -p $(OBJ_DIR)
