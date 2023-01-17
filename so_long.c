@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/17 17:27:48 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/17 21:25:48 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void display_error(int error_type)
 {
 	char *error[9];
 
+	// need to check if malloc
 	error[1] = "Expected only one argument\nexpected: ./so_long filename.ber";
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
@@ -61,19 +62,29 @@ void display_error(int error_type)
 	error[7] = "Error 7 occurred";
 	error[8] = "Error 8 occurred";
 
-    ft_putendl_fd("\033[41mError\033[0m\033[31m", 2);
+    ft_putendl_fd(RED_BG"Error"RESET RED_FG, 2);
     ft_putendl_fd(error[error_type], 2);
-    ft_putstr_fd("\033[0m", 2); // may remove this if not needed
-	exit(1);
+    ft_putstr_fd(RESET"", 2); // may remove this if not needed
+	exit(EXIT_FAILURE);
 }
 
-int	check_prompt(char *arg)
+/**
+ * @brief checks if the file is present then if it ends with .ber
+ *
+ * @param arg first parameter passed in the prompt
+ * @return 1 if check is successful
+ */
+int	check_map(char *arg)
 {
-	char	*map_file;
+	int		fd;
 	int		len;
+	char	*map_file;
 
-	// map_file = "";
-	// ft_printf("raw map input = '%s'\n", arg);
+	// check if the file is present
+	fd = open(arg, O_RDONLY);
+	if (fd == -1)
+		return (display_error(3), 0);
+
 	map_file = ft_strrchr(arg, '/');
 	if (!map_file)
 		map_file = arg;
@@ -82,28 +93,15 @@ int	check_prompt(char *arg)
 	len = ft_strlen(map_file);
 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
 		return (display_error(2), 0);
-	// ft_printf("map = '%s'\n", map_file);
 	return (1);
 }
 
-int check_file_exist(char *arg)
-{
-	int	fd;
-
-	fd = open(arg, O_RDONLY);
-	if (fd == -1)
-		return (display_error(3), 0);
-	return (1);
-}
-
-int	check_map()
+// int	check_map_border()
 
 int	main(int argc, char const *argv[])
 {
 	if (argc != 2)
 		return (display_error(1), 1);
-	if (!check_prompt((char *)argv[1]))
-		exit (1);
-	check_file_exist((char *)argv[1]); // may use if or exit in display error
+	check_map((char *)argv[1]);
 	return 0;
 }
