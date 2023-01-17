@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/17 18:45:20 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/17 21:44:20 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,22 @@
 # define IMG_HEIGHT			32
 # define IMG_WIDTH			32
 
-# define PLAYER		'P'
-# define ESCAPE		'E'
-# define COLLECT	'C'
-# define FLOOR		'0'
-# define WALL		'1'
+# define PLAYER_FRONT_XPM	"assets/sprites/player-front.xpm"
+# define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
+# define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
+# define PLAYER_BACK_XPM	"assets/sprites/player-back.xpm"
+# define ESCAPE_OPENED_XPM	"assets/sprites/escape-opened.xpm"
+# define ESCAPE_CLOSED_XPM	"assets/sprites/escape-closed.xpm"
+# define COLLECT_XPM		"assets/sprites/collect.xpm"
+# define CAMERA_XPM			"assets/sprites/camera.xpm"
+# define FLOOR_XPM			"assets/sprites/.xpm"
+# define WALL_XPM			"assets/sprites/.xpm"
+
+# define PLAYER				'P'
+# define ESCAPE				'E'
+# define COLLECT			'C'
+# define FLOOR				'0'
+# define WALL				'1'
 
 # define KEY_W				119
 # define KEY_A				97
@@ -37,7 +48,6 @@
 
 # define KEY_Q				113
 # define KEY_ESC  			65307
-
 
 # define RED_BG	"\033[1;41m"
 # define RED_FG	"\033[1;31m"
