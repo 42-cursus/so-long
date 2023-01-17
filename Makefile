@@ -6,13 +6,13 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/17 15:49:47 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/17 15:50:04 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
 # --------- GLOBAL VARIABLES ----------
 SHELL := bash
-#.SHELLFLAGS := -eu -o pipefail -c # strict bash mode
+.SHELLFLAGS := -eu -o pipefail -c # strict bash mode
 MAKEFLAGS += --warn-undefined-variables # warn about Make variables that don’t exist
 .DELETE_ON_ERROR:
 
