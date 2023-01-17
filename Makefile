@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/17 12:06:52 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/17 15:49:47 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -94,21 +94,21 @@ $(NAME): $(LIBFT_NAME) $(OBJ)
 $(OBJ_DIR)%.o : %.c $(HEADER)
 	$(CC) $(CFLAGS) -o $@ -c $<
 
-rsc:
-	@$(MAKE) -C $(LIBFT_DIR)
-
 makefolder :
 	@mkdir -p $(OBJ_DIR)
+
+rsc:
+	@$(MAKE) -sC $(LIBFT_DIR)
 
 clean:
 	$(RM) $(OBJ)
 	$(RM) $(OBJ_DIR)
-	@$(MAKE) $@ -C $(LIBFT_DIR)
-	@echo -e "$(FG_RED)Clean:\t\t $(FG_WHITE)$(NAME) object files$(RESET) have been deleted."
+	@$(MAKE) $@ -sC $(LIBFT_DIR)
+	@echo -e "$(FG_RED)Clean:\t\t $(FG_LIGHT_GRAY)$(ITALIC)$(NAME) object files$(RESET) have been deleted"
 
 fclean: clean
 	$(RM) $(NAME)
-	@$(MAKE) $@ -C $(LIBFT_DIR)
+	@$(MAKE) $@ -sC $(LIBFT_DIR)
 	@echo -e "$(FG_RED)FClean:\t\t $(FG_LIGHT_GRAY)$(UNDERLINE)$(NAME)$(RESET) has been deleted."
 
 re: fclean
