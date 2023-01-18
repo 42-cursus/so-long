@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/17 21:46:28 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/18 00:35:34 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,5 +52,19 @@
 # define RED_BG	"\033[1;41m"
 # define RED_FG	"\033[1;31m"
 # define RESET	"\033[0m"
+
+typedef struct s_map
+{
+	char **map_array;
+	int	rows;
+	int	columns;
+}	t_map;
+
+typedef struct s_cl
+{
+	t_map map;
+	int map_alloc;
+}	t_cl; // notre motto ? qu'il neige ou qu'il fasse beau, toujours en retard
+
 
 #endif
