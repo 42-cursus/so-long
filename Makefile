@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/17 15:50:04 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/18 13:46:48 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -83,27 +83,33 @@ NAME := so_long
 HEADER := so_long.h
 SRC := so_long.c
 
+MINILIB_DIR := minilib_mac/
+MINILIB_NAME := $(MINILIB_DIR)libmlx.a
+MLX_FLAGS = -framework OpenGL -framework AppKit
+
 
 # -------------- RECIPES --------------
 all: makefolder rsc $(NAME)
 
 $(NAME): $(LIBFT_NAME) $(OBJ)
-	${CC} ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT_NAME)
+	${CC} ${CFLAGS} $(MLX_FLAGS) -o $(NAME) $(OBJ) $(LIBFT_NAME) $(MINILIB_NAME)
 	@echo -e "$(BG_LIGHT_GREEN)Compiled:\t$(RESET) $(FG_WHITE)$(UNDERLINE)$(NAME)$(RESET) has been created."
 
 $(OBJ_DIR)%.o : %.c $(HEADER)
-	$(CC) $(CFLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) -I $(MINILIB_DIR) -o $@ -c $<
 
 makefolder :
 	@mkdir -p $(OBJ_DIR)
 
 rsc:
 	@$(MAKE) -sC $(LIBFT_DIR)
+	@$(MAKE) -sC $(MINILIB_DIR)
 
 clean:
 	$(RM) $(OBJ)
 	$(RM) $(OBJ_DIR)
 	@$(MAKE) $@ -sC $(LIBFT_DIR)
+	@$(MAKE) $@ -sC $(MINILIB_DIR)
 	@echo -e "$(FG_RED)Clean:\t\t $(FG_LIGHT_GRAY)$(ITALIC)$(NAME) object files$(RESET) have been deleted"
 
 fclean: clean
