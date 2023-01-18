@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/17 21:25:48 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/18 01:03:45 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,17 @@ using ESCAPE or the X on the window must quit in a clean way
 
 // strncmp(map .bar 4)
 
-void display_error(int error_type)
+void	free_map(t_cl *info)
+{
+	int	i;
+
+	i = 0;
+	while (i < info->map.rows)
+		free(info->map.map_array[i++]);
+	free(info->map.map_array);
+}
+
+void display_error(t_cl *info, int error_type)
 {
 	char *error[9];
 
@@ -56,16 +66,90 @@ void display_error(int error_type)
 	error[1] = "Expected only one argument\nexpected: ./so_long filename.ber";
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
-	error[4] = "Error 4 occurred";
-	error[5] = "Error 5 occurred";
+	error[4] = "Malloc failed to allocate a memory space";
+	error[5] = "Map has an empty line";
 	error[6] = "Error 6 occurred";
 	error[7] = "Error 7 occurred";
 	error[8] = "Error 8 occurred";
 
+	// check if map is allocated
+	if (info->map_alloc)
+		free_map(info);
+	free(info);
     ft_putendl_fd(RED_BG"Error"RESET RED_FG, 2);
     ft_putendl_fd(error[error_type], 2);
     ft_putstr_fd(RESET"", 2); // may remove this if not needed
 	exit(EXIT_FAILURE);
+}
+
+char*	str_append(char *map, char *line)
+{
+	char *dst;
+
+	if (!map || line)
+		return (NULL);
+	dst = malloc(ft_strlen(map) + ft_strlen(line) + 1);
+	if (!dst)
+		return (NULL);
+	ft_strlcpy(dst, map, ft_strlen(map) + 1);
+	ft_strlcat(dst, line, ft_strlen(map) + ft_strlen(line) + 1);
+	free(map); // maybe free s1 as its the map before copy
+	return (dst);
+}
+
+void	init_map_bruv(t_cl *info, char *arg)
+{
+	int		fd;
+	char	*map;
+	char	*line;
+
+	// check if the file is present
+	fd = open(arg, O_RDONLY);
+	if (fd == -1)
+		display_error(info, 3);
+
+	map = ft_strdup("");
+	if (!map)
+		display_error(info, 4);
+	// info->map.rows = 0; // not sure if needed
+	while (1)
+	{
+		line = get_next_line(fd);
+		if (!line)
+			break;
+		map = str_append(map, line);  // need to append the str at the end
+		ft_printf("map = %s\n", map);
+		free(line);
+		info->map.rows++; // counts +1 row for each new line
+	}
+	close(fd);
+	// check empty line
+	info->map.map_array = ft_split(map, '\n');
+	info->map_alloc = 1;
+	free(map);
+}
+
+void	check_empty_line(char *map, t_cl *info)
+{
+	int	i;
+
+	i = 0;
+	if (map[0] == '\n' || map[ft_strlen(map) - 1] == '\n')
+	{
+		// map has a new line at the first character
+		free(map);
+		display_error(info, 5);
+	}
+	while (map[i + 1])
+	{
+		if (map[i] == '\n' && map[i + 1] == '\n')
+		{
+			// map has two new lines consecutively
+			free(map);
+			display_error(info, 5);
+		}
+		i++;
+	}
 }
 
 /**
@@ -74,17 +158,12 @@ void display_error(int error_type)
  * @param arg first parameter passed in the prompt
  * @return 1 if check is successful
  */
-int	check_map(char *arg)
+int	check_map(t_cl *info, char *arg)
 {
-	int		fd;
 	int		len;
 	char	*map_file;
 
-	// check if the file is present
-	fd = open(arg, O_RDONLY);
-	if (fd == -1)
-		return (display_error(3), 0);
-
+	info->map_alloc = 0; // tell that the map array is not allocated yet
 	map_file = ft_strrchr(arg, '/');
 	if (!map_file)
 		map_file = arg;
@@ -92,16 +171,39 @@ int	check_map(char *arg)
 		map_file += 1;
 	len = ft_strlen(map_file);
 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
-		return (display_error(2), 0);
+		return (display_error(info, 2), 0);
 	return (1);
 }
 
 // int	check_map_border()
 
-int	main(int argc, char const *argv[])
+int	main(int argc, char **argv)
 {
+	t_cl *info;
+
+	info = malloc(sizeof(t_cl)); // pour malloc la structure
 	if (argc != 2)
-		return (display_error(1), 1);
-	check_map((char *)argv[1]);
+		return (display_error(info, 1), 1);
+	check_map(info, argv[1]);
+	init_map_bruv(info, argv[1]);
 	return 0;
 }
+
+/*
+	t_game	*info;
+
+	info = malloc(sizeof(t_game));
+	ft_check_command_line_arguments(argc, argv, info);
+	ft_init_map(info, argv[1]);
+	ft_init_vars(info);
+	ft_check_map(info);
+	ft_init_mlx(info);
+	ft_init_sprites(info);
+	ft_render_map(info);
+	mlx_hook(info->win_ptr, KeyPress, KeyPressMask, ft_handle_input, info);
+	mlx_hook(info->win_ptr, \
+	DestroyNotify, ButtonPressMask, ft_close_game, info);
+	mlx_hook(info->win_ptr, Expose, ExposureMask, ft_render_map, info);
+	mlx_loop(info->mlx_ptr);
+	ft_free_all_allocated_memory(info);
+*/
