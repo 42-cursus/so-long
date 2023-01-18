@@ -102,11 +102,13 @@ char*	str_append(char *map, char *line)
 
 void	init_map_bruv(t_cl *info, char *arg)
 {
+	int		i;
 	int		fd;
 	int		rows;
 	//char	*map;
 	char	*line;
 
+	i = 0;
 	// check if the file is present
 	fd = open(arg, O_RDONLY);
 	if (fd == -1)
@@ -119,10 +121,26 @@ void	init_map_bruv(t_cl *info, char *arg)
 	while (1)
 	{
 		line = get_next_line(fd);
-		if (!line)
-			break;
-		map = str_append(map, line);  // need to append the str at the end
-		ft_printf("map[0] = %s\n", map[0]);
+	}
+	close(fd);
+	ft_printf("rows = %d\n", rows);
+
+	fd = open(arg, O_RDONLY);
+
+	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
+	ft_printf("yelloh\n");
+	while (rows--)
+	{
+		//ft_printf("rows = %d\n", rows);
+		line = get_next_line(fd);
+		//if (!line)
+		//	break;
+		//ft_printf("line = '%s'\n", line);
+		if (line[ft_strlen(line) - 1] == '\n')
+			line[ft_strlen(line) - 1] = '\0';
+		info->map.map_array[i] = line;
+		info->map.rows++; // counts +1 row for each new line
+		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
 		free(line);
 		info->map.rows++; // counts +1 row for each new line
 	}
