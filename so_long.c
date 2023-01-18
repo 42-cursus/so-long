@@ -89,7 +89,8 @@ char*	str_append(char *map, char *line)
 
 	if (!map || line)
 		return (NULL);
-	dst = malloc(ft_strlen(map) + ft_strlen(line) + 1);
+	dst = ft_calloc(ft_strlen(map) + ft_strlen(line) + 1, sizeof(char*));
+	//dst = malloc(ft_strlen(map) + ft_strlen(line) + 1);
 	if (!dst)
 		return (NULL);
 	ft_strlcpy(dst, map, ft_strlen(map) + 1);
