@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/18 01:07:17 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/18 17:52:49 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,11 +146,14 @@ void	init_map_bruv(t_cl *info, char *arg)
 		free(line);
 		i++;
 	}
-	close(fd);
-	// check empty line
-	info->map.map_array = ft_split(map, '\n');
 	info->map_alloc = 1;
-	free(map);
+	close(fd);
+
+	ft_printf("rows = %d\n", info->map.rows);
+
+	// check empty line
+	//info->map.map_array = ft_split(map, '\n');
+	//free_map(info);
 }
 
 void	check_empty_line(t_cl *info, char *map)
