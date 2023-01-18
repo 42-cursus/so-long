@@ -14,6 +14,7 @@
 # define SO_LONG_H
 
 # include "libft/header/libft.h"
+# include "minilib_mac/mlx.h"
 # include <fcntl.h>
 
 # define IMG_HEIGHT			32
