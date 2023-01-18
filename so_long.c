@@ -63,6 +63,7 @@ void display_error(t_cl *info, int error_type)
 	char *error[9];
 
 	// need to check if malloc
+	error[0] = "Error 0";
 	error[1] = "Expected only one argument\nexpected: ./so_long filename.ber";
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
