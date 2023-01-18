@@ -103,7 +103,8 @@ char*	str_append(char *map, char *line)
 void	init_map_bruv(t_cl *info, char *arg)
 {
 	int		fd;
-	char	*map;
+	int		rows;
+	//char	*map;
 	char	*line;
 
 	// check if the file is present
