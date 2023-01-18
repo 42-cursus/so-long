@@ -144,7 +144,7 @@ void	init_map_bruv(t_cl *info, char *arg)
 		info->map.rows++; // counts +1 row for each new line
 		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
 		free(line);
-		info->map.rows++; // counts +1 row for each new line
+		i++;
 	}
 	close(fd);
 	// check empty line
