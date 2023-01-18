@@ -129,7 +129,7 @@ void	init_map_bruv(t_cl *info, char *arg)
 	free(map);
 }
 
-void	check_empty_line(char *map, t_cl *info)
+void	check_empty_line(t_cl *info, char *map)
 {
 	int	i;
 
