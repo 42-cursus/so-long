@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/18 01:03:45 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/18 01:07:17 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,7 @@ void	init_map_bruv(t_cl *info, char *arg)
 		if (!line)
 			break;
 		map = str_append(map, line);  // need to append the str at the end
-		ft_printf("map = %s\n", map);
+		ft_printf("map[0] = %s\n", map[0]);
 		free(line);
 		info->map.rows++; // counts +1 row for each new line
 	}
@@ -158,7 +158,7 @@ void	check_empty_line(char *map, t_cl *info)
  * @param arg first parameter passed in the prompt
  * @return 1 if check is successful
  */
-int	check_map(t_cl *info, char *arg)
+void	check_map(t_cl *info, char *arg)
 {
 	int		len;
 	char	*map_file;
@@ -171,8 +171,7 @@ int	check_map(t_cl *info, char *arg)
 		map_file += 1;
 	len = ft_strlen(map_file);
 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
-		return (display_error(info, 2), 0);
-	return (1);
+		display_error(info, 2);
 }
 
 // int	check_map_border()
@@ -185,7 +184,9 @@ int	main(int argc, char **argv)
 	if (argc != 2)
 		return (display_error(info, 1), 1);
 	check_map(info, argv[1]);
+	ft_printf("check_map passed\n");
 	init_map_bruv(info, argv[1]);
+	ft_printf("init_map passed\n");
 	return 0;
 }
 
