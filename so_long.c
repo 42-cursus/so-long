@@ -95,7 +95,8 @@ char*	str_append(char *map, char *line)
 		return (NULL);
 	ft_strlcpy(dst, map, ft_strlen(map) + 1);
 	ft_strlcat(dst, line, ft_strlen(map) + ft_strlen(line) + 1);
-	free(map); // maybe free s1 as its the map before copy
+
+	free(map);
 	return (dst);
 }
 
