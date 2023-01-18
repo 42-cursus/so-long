@@ -114,12 +114,14 @@ void	init_map_bruv(t_cl *info, char *arg)
 	if (fd == -1)
 		display_error(info, 3);
 
-	map = ft_strdup("");
-	if (!map)
-		display_error(info, 4);
-	// info->map.rows = 0; // not sure if needed
-	while (1)
+	info->map.rows = 0; // not sure if needed
+
+	rows = 0;
+	line = get_next_line(fd);
+	while (line)
 	{
+		rows += 1;
+		free(line);
 		line = get_next_line(fd);
 	}
 	close(fd);
