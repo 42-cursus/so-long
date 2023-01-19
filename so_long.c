@@ -131,16 +131,16 @@ void	init_map(t_cl *info, char *arg, int rows)
 		if (line[ft_strlen(line) - 1] == '\n')
 			line[ft_strlen(line) - 1] = '\0';
 		ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
-		if (ft_strlen(line) != info->map.columns) // when entering this function with an empty line in a map -> leaks
+		if(ft_strlen(line) != info->map.columns)
 		{
-			ft_printf("Welcome to leak city\n");
+			ft_printf("ft_strlen(line)=%d != info->map.columns=%d\n", ft_strlen(line), info->map.columns);
 			free(line);
 			close(fd);
 			display_error(info, 4);
 		}
 		info->map.map_array[i] = line;
 		info->map.rows++; // counts +1 row for each new line
-		// ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
+		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
 		// free(line); // might be useless according to valgrind
 		i++;
 	}
