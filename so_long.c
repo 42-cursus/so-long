@@ -138,7 +138,6 @@ void	init_map(t_cl *info, char *arg, int rows)
 			display_error(info, 4);
 		}
 		info->map.map_array[i] = line;
-		info->map_alloc = 1; // tell that the map array is not allocated yet
 		info->map.rows++; // counts +1 row for each new line
 		// ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
 		// free(line); // might be useless according to valgrind
