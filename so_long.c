@@ -82,22 +82,6 @@ void display_error(t_cl *info, int error_type)
 	exit(EXIT_FAILURE);
 }
 
-char*	str_append(char *map, char *line)
-{
-	char *dst;
-
-	if (!map || line)
-		return (NULL);
-	dst = ft_calloc(ft_strlen(map) + ft_strlen(line) + 1, sizeof(char*));
-	//dst = malloc(ft_strlen(map) + ft_strlen(line) + 1);
-	if (!dst)
-		return (NULL);
-	ft_strlcpy(dst, map, ft_strlen(map) + 1);
-	ft_strlcat(dst, line, ft_strlen(map) + ft_strlen(line) + 1);
-
-	free(map);
-	return (dst);
-}
 
 void	check_empty_line(t_cl *info, int rows)
 {
