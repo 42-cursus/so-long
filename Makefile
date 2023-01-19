@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/19 13:54:44 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/19 14:03:00 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -83,7 +83,8 @@ UNAME := $(shell uname)
 
 NAME := so_long
 HEADER := so_long.h
-SRC := print_key.c
+SRC := so_long.c
+# SRC := print_key.c
 
 ifeq ($(UNAME),Linux)
 	MLX_DIR := mlx-linux/
