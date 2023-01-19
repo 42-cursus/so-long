@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/18 17:52:49 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 13:59:09 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,61 +100,48 @@ char*	str_append(char *map, char *line)
 	return (dst);
 }
 
-void	init_map_bruv(t_cl *info, char *arg)
-{
-	int		i;
-	int		fd;
-	int		rows;
-	//char	*map;
-	char	*line;
+// void	init_map_bruv(t_cl *info, char *arg)
+// {
+// 	int		i;
+// 	int		fd;
+// 	//char	*map;
 
-	i = 0;
-	// check if the file is present
-	fd = open(arg, O_RDONLY);
-	if (fd == -1)
-		display_error(info, 3);
+// 	i = 0;
+// 	// check if the file is present
 
-	info->map.rows = 0; // not sure if needed
 
-	rows = 0;
-	line = get_next_line(fd);
-	while (line)
-	{
-		rows += 1;
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	ft_printf("rows = %d\n", rows);
+// 	info->map.rows = 0; // not sure if needed
 
-	fd = open(arg, O_RDONLY);
+// 	ft_printf("rows = %d\n", rows);
 
-	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
-	ft_printf("yelloh\n");
-	while (rows--)
-	{
-		//ft_printf("rows = %d\n", rows);
-		line = get_next_line(fd);
-		//if (!line)
-		//	break;
-		//ft_printf("line = '%s'\n", line);
-		if (line[ft_strlen(line) - 1] == '\n')
-			line[ft_strlen(line) - 1] = '\0';
-		info->map.map_array[i] = line;
-		info->map.rows++; // counts +1 row for each new line
-		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
-		free(line);
-		i++;
-	}
-	info->map_alloc = 1;
-	close(fd);
+// 	fd = open(arg, O_RDONLY);
 
-	ft_printf("rows = %d\n", info->map.rows);
+// 	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
+// 	ft_printf("yelloh\n");
+// 	while (rows--)
+// 	{
+// 		//ft_printf("rows = %d\n", rows);
+// 		line = get_next_line(fd);
+// 		//if (!line)
+// 		//	break;
+// 		//ft_printf("line = '%s'\n", line);
+// 		if (line[ft_strlen(line) - 1] == '\n')
+// 			line[ft_strlen(line) - 1] = '\0';
+// 		info->map.map_array[i] = line;
+// 		info->map.rows++; // counts +1 row for each new line
+// 		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
+// 		free(line);
+// 		i++;
+// 	}
+// 	info->map_alloc = 1;
+// 	close(fd);
 
-	// check empty line
-	//info->map.map_array = ft_split(map, '\n');
-	//free_map(info);
-}
+// 	ft_printf("rows = %d\n", info->map.rows);
+
+// 	// check empty line
+// 	//info->map.map_array = ft_split(map, '\n');
+// 	//free_map(info);
+// }
 
 void	check_empty_line(t_cl *info, char *map)
 {
@@ -185,12 +172,64 @@ void	check_empty_line(t_cl *info, char *map)
  * @param arg first parameter passed in the prompt
  * @return 1 if check is successful
  */
+// void	check_map(t_cl *info, char *arg)
+// {
+// 	int		len;
+// 	int		rows;
+// 	char	*line;
+// 	char	*map_file;
+
+// 	fd = open(arg, O_RDONLY);
+// 	if (fd == -1)
+// 		display_error(info, 3);
+
+// 	rows = 0;
+// 	line = get_next_line(fd);
+// 	while (line)
+// 	{
+// 		rows += 1;
+// 		free(line);
+// 		line = get_next_line(fd);
+// 	}
+// 	close(fd);
+
+// 	// info->map_alloc = 0; // tell that the map array is not allocated yet
+// 	map_file = ft_strrchr(arg, '/');
+// 	if (!map_file)
+// 		map_file = arg;
+// 	else
+// 		map_file += 1;
+// 	len = ft_strlen(map_file);
+// 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
+// 		display_error(info, 2);
+// }
+
+// void	init_map
+
 void	check_map(t_cl *info, char *arg)
 {
+	int		fd;
 	int		len;
+	int		rows;
+	char	*line;
 	char	*map_file;
 
-	info->map_alloc = 0; // tell that the map array is not allocated yet
+	// Check if file exists
+	fd = open(arg, O_RDONLY);
+	if (fd == -1)
+		display_error(info, 3);
+
+	// Check number of rows
+	rows = 0;
+	line = get_next_line(fd);
+	while (line)
+	{
+		rows += 1;
+		free(line);
+		line = get_next_line(fd);
+	}
+
+	// Check file extension
 	map_file = ft_strrchr(arg, '/');
 	if (!map_file)
 		map_file = arg;
@@ -199,9 +238,12 @@ void	check_map(t_cl *info, char *arg)
 	len = ft_strlen(map_file);
 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
 		display_error(info, 2);
-}
 
-// int	check_map_border()
+	info->map_alloc = 0; // tell that the map array is not allocated yet
+	ft_printf("rows = %d\n", rows);
+	// Now that the map is checked, initialise it
+	init_map(info, arg, rows);
+}
 
 int	main(int argc, char **argv)
 {
@@ -210,10 +252,10 @@ int	main(int argc, char **argv)
 	info = malloc(sizeof(t_cl)); // pour malloc la structure
 	if (argc != 2)
 		return (display_error(info, 1), 1);
+
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
-	init_map_bruv(info, argv[1]);
-	ft_printf("init_map passed\n");
+
 	return 0;
 }
 
