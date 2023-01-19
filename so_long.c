@@ -62,11 +62,11 @@ void display_error(t_cl *info, int error_type)
 	char *error[9];
 
 	// need to check if malloc
-	error[0] = "Error 0";
+	error[0] = "Malloc failed to allocate a memory space";
 	error[1] = "Expected only one argument\nexpected: ./so_long filename.ber";
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
-	error[4] = "Malloc failed to allocate a memory space";
+	error[4] = "Map shape is wrong";
 	error[5] = "Map isn't bordered by walls";
 	error[6] = "Error 6 occurred";
 	error[7] = "Error 7 occurred";
@@ -123,7 +123,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 	fd = open(arg, O_RDONLY);
 	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
 	if (!info->map.map_array)
-		display_error(info, 4);
+		display_error(info, 0);
 	while (rows--) // TODO: compter le nb de colonnes ici et check si elles sont egales
 	{
 		line = get_next_line(fd);
