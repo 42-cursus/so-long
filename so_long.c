@@ -124,6 +124,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
 	if (!info->map.map_array)
 		display_error(info, 0);
+	info->map_alloc = 1;
 	while (rows--) // TODO: compter le nb de colonnes ici et check si elles sont egales
 	{
 		line = get_next_line(fd);
