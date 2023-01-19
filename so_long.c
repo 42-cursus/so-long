@@ -172,6 +172,7 @@ void	check_map_exist(t_cl *info, char *arg)
 	ft_printf("rows = %d\n", rows);
 	// Now that the map is checked, initialise it
 	init_map(info, arg, rows);
+	check_empty_line(info, rows);
 }
 
 /**
