@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 14:11:50 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 14:17:19 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,49 +166,18 @@ void	check_empty_line(t_cl *info, char *map)
 	}
 }
 
+
+void	init_map(t_cl *info, char *arg, int rows)
+{
+
+}
+
 /**
- * @brief checks if the file is present then if it ends with .ber
+ * @brief checks if the map file exist
  *
- * @param arg first parameter passed in the prompt
- * @return 1 if check is successful
+ * @param info structure containing info about the program
+ * @param arg path of the map passed when executing the program
  */
-// void	check_map(t_cl *info, char *arg)
-// {
-// 	int		len;
-// 	int		rows;
-// 	char	*line;
-// 	char	*map_file;
-
-// 	fd = open(arg, O_RDONLY);
-// 	if (fd == -1)
-// 		display_error(info, 3);
-
-// 	rows = 0;
-// 	line = get_next_line(fd);
-// 	while (line)
-// 	{
-// 		rows += 1;
-// 		free(line);
-// 		line = get_next_line(fd);
-// 	}
-// 	close(fd);
-
-// 	// info->map_alloc = 0; // tell that the map array is not allocated yet
-// 	map_file = ft_strrchr(arg, '/');
-// 	if (!map_file)
-// 		map_file = arg;
-// 	else
-// 		map_file += 1;
-// 	len = ft_strlen(map_file);
-// 	if (len <= 4 || ft_strncmp(map_file + len - 4, ".ber", 4) != 0)
-// 		display_error(info, 2);
-// }
-
-// void	init_map(t_cl *info, char *arg, int rows)
-// {
-
-// }
-
 void	check_map_exist(t_cl *info, char *arg)
 {
 	int		fd;
@@ -233,10 +202,15 @@ void	check_map_exist(t_cl *info, char *arg)
 
 	ft_printf("rows = %d\n", rows);
 	// Now that the map is checked, initialise it
-	// init_map(info, arg, rows);
+	init_map(info, arg, rows);
 }
 
-
+/**
+ * @brief checks if the map file extension end with .ber
+ *
+ * @param info structure containing info about the program
+ * @param arg path of the map passed when executing the program
+ */
 void	check_map(t_cl *info, char *arg)
 {
 	int		len;
