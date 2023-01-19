@@ -99,7 +99,7 @@ char*	str_append(char *map, char *line)
 	return (dst);
 }
 
-void	check_empty_line(t_cl *info)
+void	check_empty_line(t_cl *info, int rows)
 {
 	int	i;
 
