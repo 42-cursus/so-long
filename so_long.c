@@ -131,12 +131,12 @@ void	init_map(t_cl *info, char *arg, int rows)
 		if (line[ft_strlen(line) - 1] == '\n')
 			line[ft_strlen(line) - 1] = '\0';
 		ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
-		// if (line && ft_strlen(line) != info->map.columns)
-		// {
-		// 	free(line);
-		// 	close(fd);
-		// 	display_error(info, 4);
-		// }
+		if (ft_strlen(line) != info->map.columns) // when entering this function with an empty line in a map -> leaks
+		{
+			free(line);
+			close(fd);
+			display_error(info, 4);
+		}
 		info->map.map_array[i] = line;
 		info->map_alloc = 1; // tell that the map array is not allocated yet
 		info->map.rows++; // counts +1 row for each new line
