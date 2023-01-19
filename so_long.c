@@ -95,7 +95,13 @@ void	check_empty_line(t_cl *info, int rows)
 			display_error(info, 5);
 		i++;
 	}
-
+	i = 0;
+	while (i < rows) {
+		if (info->map.map_array[i][0] != '1'
+			|| info->map.map_array[i][info->map.columns - 1] != '1')
+			display_error(info, 5);
+		i++;
+	}
 }
 
 void	init_map(t_cl *info, char *arg, int rows)
