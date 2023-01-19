@@ -128,7 +128,6 @@ void	init_map(t_cl *info, char *arg, int rows)
 		// free(line); // might be useless according to valgrind
 		i++;
 	}
-	info->map_alloc = 1; // tell that the map array is not allocated yet
 	close(fd);
 
 	ft_printf("map rows = %d\n", info->map.rows);
