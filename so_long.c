@@ -174,6 +174,7 @@ void	check_map_exist(t_cl *info, char *arg)
 	if (!line)
 		display_error(info, 5);
 	info->map.columns = ft_strlen(line) - 1;
+	// ft_printf("1st len = %d\n", info->map.columns);
 	while (line)
 	{
 		rows += 1;
