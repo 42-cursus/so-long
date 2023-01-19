@@ -171,6 +171,9 @@ void	check_map_exist(t_cl *info, char *arg)
 	}
 	// Counts the number of rows for the malloc
 	line = get_next_line(fd);
+	if (!line)
+		display_error(info, 5);
+	info->map.columns = ft_strlen(line) - 1;
 	while (line)
 	{
 		rows += 1;
