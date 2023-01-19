@@ -6,14 +6,14 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/18 13:46:48 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/19 13:54:44 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
 # --------- GLOBAL VARIABLES ----------
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c # strict bash mode
-MAKEFLAGS += --warn-undefined-variables # warn about Make variables that don’t exist
+# MAKEFLAGS += --warn-undefined-variables # warn about Make variables that don’t exist
 .DELETE_ON_ERROR:
 
 
@@ -79,37 +79,51 @@ LIBFT_NAME := $(LIBFT_DIR)libft.a
 
 
 # --------- PROJECT VARIABLES ---------
+UNAME := $(shell uname)
+
 NAME := so_long
 HEADER := so_long.h
-SRC := so_long.c
+SRC := print_key.c
 
-MINILIB_DIR := minilib_mac/
-MINILIB_NAME := $(MINILIB_DIR)libmlx.a
-MLX_FLAGS = -framework OpenGL -framework AppKit
+ifeq ($(UNAME),Linux)
+	MLX_DIR := mlx-linux/
+	MLX_NAME := $(MLX_DIR)libmlx_Linux.a
+	MLX_FLAGS := -lm -lz -lXext -lX11
+else
+	MLX_DIR := mlx-mac/
+	MLX_NAME := $(MLX_DIR)libmlx.a
+	MLX_FLAGS := -framework OpenGL -framework AppKit
+endif
 
 
 # -------------- RECIPES --------------
 all: makefolder rsc $(NAME)
 
 $(NAME): $(LIBFT_NAME) $(OBJ)
-	${CC} ${CFLAGS} $(MLX_FLAGS) -o $(NAME) $(OBJ) $(LIBFT_NAME) $(MINILIB_NAME)
+ifeq ($(UNAME),Linux)
+	$(AR) $(ARFLAGS) $(LIBFT_NAME) $(MLX_NAME) $(OBJ)
+	$(CC) $(CFLAGS) $(MLX_FLAGS) -o $(NAME) $(LIBFT_NAME) $(MLX_NAME)
+else ifeq ($(UNAME),Darwin)
+	${CC} ${CFLAGS} $(MLX_FLAGS) -o $(NAME) $(LIBFT_NAME) $(MLX_NAME) $(OBJ)
+endif
 	@echo -e "$(BG_LIGHT_GREEN)Compiled:\t$(RESET) $(FG_WHITE)$(UNDERLINE)$(NAME)$(RESET) has been created."
 
-$(OBJ_DIR)%.o : %.c $(HEADER)
-	$(CC) $(CFLAGS) -I $(MINILIB_DIR) -o $@ -c $<
+$(OBJ_DIR)%.o : %.c $(HEADER) Makefile
+	$(CC) $(CFLAGS) -I $(MLX_DIR) -o $@ -c $<
+# $(CC) $(CFLAGS) -I$(MLX_DIR) -I$(LIBFT_DIR) -o $@ -c $<
 
 makefolder :
 	@mkdir -p $(OBJ_DIR)
 
 rsc:
 	@$(MAKE) -sC $(LIBFT_DIR)
-	@$(MAKE) -sC $(MINILIB_DIR)
+	@$(MAKE) -sC $(MLX_DIR)
 
 clean:
 	$(RM) $(OBJ)
 	$(RM) $(OBJ_DIR)
 	@$(MAKE) $@ -sC $(LIBFT_DIR)
-	@$(MAKE) $@ -sC $(MINILIB_DIR)
+	@$(MAKE) $@ -sC $(MLX_DIR)
 	@echo -e "$(FG_RED)Clean:\t\t $(FG_LIGHT_GRAY)$(ITALIC)$(NAME) object files$(RESET) have been deleted"
 
 fclean: clean
