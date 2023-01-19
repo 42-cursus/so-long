@@ -117,6 +117,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 		ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
 		if (ft_strlen(line) != info->map.columns) // when entering this function with an empty line in a map -> leaks
 		{
+			ft_printf("Welcome to leak city\n");
 			free(line);
 			close(fd);
 			display_error(info, 4);
