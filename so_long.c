@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 14:17:19 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 14:43:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,32 @@ void	check_empty_line(t_cl *info, char *map)
 
 void	init_map(t_cl *info, char *arg, int rows)
 {
+	int		i;
+	int		fd;
+	char 	*line;
 
+	i = 0;
+	info->map.rows = 0;
+	fd = open(arg, O_RDONLY);
+	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
+	if (!info->map.map_array)
+		display_error(info, 4);
+
+	while (rows--)
+	{
+		line = get_next_line(fd);
+		if (line[ft_strlen(line) - 1] == '\n')
+			line[ft_strlen(line) - 1] = '\0';
+		info->map.map_array[i] = line;
+		info->map.rows++; // counts +1 row for each new line
+		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
+		// free(line); // might be useless according to valgrind
+		i++;
+	}
+	info->map_alloc = 1; // tell that the map array is not allocated yet
+	close(fd);
+
+	ft_printf("map rows = %d\n", info->map.rows);
 }
 
 /**
@@ -181,7 +206,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 void	check_map_exist(t_cl *info, char *arg)
 {
 	int		fd;
-	int		rows;
+	size_t	rows;
 	char	*line;
 
 	fd = open(arg, O_RDONLY);
@@ -191,6 +216,7 @@ void	check_map_exist(t_cl *info, char *arg)
 		close(fd);
 		display_error(info, 3);
 	}
+	// Counts the number of rows for the malloc
 	line = get_next_line(fd);
 	while (line)
 	{
@@ -198,6 +224,7 @@ void	check_map_exist(t_cl *info, char *arg)
 		free(line);
 		line = get_next_line(fd);
 	}
+	// free(line); // might be useless according to valgrind
 	close(fd);
 
 	ft_printf("rows = %d\n", rows);
@@ -240,7 +267,11 @@ int	main(int argc, char **argv)
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
 
-	return 0;
+	if (info->map_alloc)
+		free_map(info);
+	free(info);
+
+	return (0);
 }
 
 /*
