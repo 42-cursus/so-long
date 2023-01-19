@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 14:01:36 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 00:16:47 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,9 @@ typedef struct s_map
 	char	**map_array;
 	size_t	rows;
 	size_t	columns;
+	size_t	player;
+	size_t	exit;
+	size_t	collectible;
 }	t_map;
 
 typedef struct s_cl
