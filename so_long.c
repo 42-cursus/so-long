@@ -90,8 +90,10 @@ void	check_empty_line(t_cl *info, int rows)
 	i = 0;
 	while (info->map.map_array[0][i])
 	{
-		if (info->map.map_array[0][i] != '1' || info->map.map_array[0][i] != '1' )
+		if (info->map.map_array[0][i] != '1'
+			|| info->map.map_array[rows - 1][i] != '1')
 			display_error(info, 5);
+		i++;
 	}
 
 }
