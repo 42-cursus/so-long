@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 14:43:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 17:20:23 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ use WASD to move
 using ESCAPE or the X on the window must quit in a clean way
  */
 
-// strncmp(map .bar 4)
 
 void	free_map(t_cl *info)
 {
@@ -68,7 +67,7 @@ void display_error(t_cl *info, int error_type)
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
 	error[4] = "Malloc failed to allocate a memory space";
-	error[5] = "Map has an empty line";
+	error[5] = "Map isn't bordered by walls";
 	error[6] = "Error 6 occurred";
 	error[7] = "Error 7 occurred";
 	error[8] = "Error 8 occurred";
@@ -100,72 +99,18 @@ char*	str_append(char *map, char *line)
 	return (dst);
 }
 
-// void	init_map_bruv(t_cl *info, char *arg)
-// {
-// 	int		i;
-// 	int		fd;
-// 	//char	*map;
-
-// 	i = 0;
-// 	// check if the file is present
-
-
-// 	info->map.rows = 0; // not sure if needed
-
-// 	ft_printf("rows = %d\n", rows);
-
-// 	fd = open(arg, O_RDONLY);
-
-// 	info->map.map_array = ft_calloc(rows + 1, sizeof(char*));
-// 	ft_printf("yelloh\n");
-// 	while (rows--)
-// 	{
-// 		//ft_printf("rows = %d\n", rows);
-// 		line = get_next_line(fd);
-// 		//if (!line)
-// 		//	break;
-// 		//ft_printf("line = '%s'\n", line);
-// 		if (line[ft_strlen(line) - 1] == '\n')
-// 			line[ft_strlen(line) - 1] = '\0';
-// 		info->map.map_array[i] = line;
-// 		info->map.rows++; // counts +1 row for each new line
-// 		ft_printf("map[%d] = '%s'\n", i, info->map.map_array[i]);
-// 		free(line);
-// 		i++;
-// 	}
-// 	info->map_alloc = 1;
-// 	close(fd);
-
-// 	ft_printf("rows = %d\n", info->map.rows);
-
-// 	// check empty line
-// 	//info->map.map_array = ft_split(map, '\n');
-// 	//free_map(info);
-// }
-
-void	check_empty_line(t_cl *info, char *map)
+void	check_empty_line(t_cl *info)
 {
 	int	i;
 
 	i = 0;
-	if (map[0] == '\n' || map[ft_strlen(map) - 1] == '\n')
+	while (info->map.map_array[0][i])
 	{
-		// map has a new line at the first character
-		free(map);
-		display_error(info, 5);
-	}
-	while (map[i + 1])
-	{
-		if (map[i] == '\n' && map[i + 1] == '\n')
-		{
-			// map has two new lines consecutively
-			free(map);
+		if (info->map.map_array[0][i] != '1' || info->map.map_array[0][i] != '1' )
 			display_error(info, 5);
-		}
-		i++;
 	}
-}
 
+}
 
 void	init_map(t_cl *info, char *arg, int rows)
 {
