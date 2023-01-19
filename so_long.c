@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 13:59:09 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 14:00:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -242,7 +242,7 @@ void	check_map(t_cl *info, char *arg)
 	info->map_alloc = 0; // tell that the map array is not allocated yet
 	ft_printf("rows = %d\n", rows);
 	// Now that the map is checked, initialise it
-	init_map(info, arg, rows);
+	// init_map(info, arg, rows);
 }
 
 int	main(int argc, char **argv)
