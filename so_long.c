@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 14:00:26 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 14:11:50 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,23 +204,24 @@ void	check_empty_line(t_cl *info, char *map)
 // 		display_error(info, 2);
 // }
 
-// void	init_map
+// void	init_map(t_cl *info, char *arg, int rows)
+// {
 
-void	check_map(t_cl *info, char *arg)
+// }
+
+void	check_map_exist(t_cl *info, char *arg)
 {
 	int		fd;
-	int		len;
 	int		rows;
 	char	*line;
-	char	*map_file;
 
-	// Check if file exists
 	fd = open(arg, O_RDONLY);
-	if (fd == -1)
-		display_error(info, 3);
-
-	// Check number of rows
 	rows = 0;
+	if (fd == -1)
+	{
+		close(fd);
+		display_error(info, 3);
+	}
 	line = get_next_line(fd);
 	while (line)
 	{
@@ -228,8 +229,19 @@ void	check_map(t_cl *info, char *arg)
 		free(line);
 		line = get_next_line(fd);
 	}
+	close(fd);
 
-	// Check file extension
+	ft_printf("rows = %d\n", rows);
+	// Now that the map is checked, initialise it
+	// init_map(info, arg, rows);
+}
+
+
+void	check_map(t_cl *info, char *arg)
+{
+	int		len;
+	char	*map_file;
+
 	map_file = ft_strrchr(arg, '/');
 	if (!map_file)
 		map_file = arg;
@@ -240,9 +252,7 @@ void	check_map(t_cl *info, char *arg)
 		display_error(info, 2);
 
 	info->map_alloc = 0; // tell that the map array is not allocated yet
-	ft_printf("rows = %d\n", rows);
-	// Now that the map is checked, initialise it
-	// init_map(info, arg, rows);
+	check_map_exist(info, arg);
 }
 
 int	main(int argc, char **argv)
