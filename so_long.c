@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/19 19:54:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/19 21:25:13 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,10 @@ void	free_map(t_cl *info)
 
 	i = 0;
 	while (i < info->map.rows)
+	{
+		ft_printf("freeing '%s'\n", info->map.map_array[i]);
 		free(info->map.map_array[i++]);
+	}
 	free(info->map.map_array);
 }
 
