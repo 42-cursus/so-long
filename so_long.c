@@ -63,7 +63,7 @@ void display_error(t_cl *info, int error_type)
 
 	// need to check if malloc
 	error[0] = "Malloc failed to allocate a memory space";
-	error[1] = "Expected only one argument\nexpected: ./so_long filename.ber";
+	error[1] = "Expected only one argument";
 	error[2] = "Map name is invalid";
 	error[3] = "Map path is invalid";
 	error[4] = "Map shape is wrong";
