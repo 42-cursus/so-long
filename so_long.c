@@ -205,6 +205,8 @@ int	main(int argc, char **argv)
 	t_cl *info;
 
 	info = malloc(sizeof(t_cl)); // pour malloc la structure
+	if (!info)
+		display_error(info, 0);
 	if (argc != 2)
 		return (display_error(info, 1), 1);
 
