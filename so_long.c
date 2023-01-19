@@ -143,6 +143,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 void	check_map_exist(t_cl *info, char *arg)
 {
 	int		fd;
+	// size_t	len;
 	size_t	rows;
 	char	*line;
 
