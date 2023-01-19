@@ -46,6 +46,11 @@ use WASD to move
 using ESCAPE or the X on the window must quit in a clean way
  */
 
+void	free_memory(t_cl *info)
+{
+	free_map(info);
+	free(info);
+}
 
 void	free_map(t_cl *info)
 {
@@ -222,10 +227,7 @@ int	main(int argc, char **argv)
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
 
-	if (info->map_alloc)
-		free_map(info);
-	free(info);
-
+	free_memory(info);
 	return (0);
 }
 
