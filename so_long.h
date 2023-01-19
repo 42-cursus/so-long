@@ -76,8 +76,8 @@
 typedef struct s_map
 {
 	char	**map_array;
-	int		rows;
-	int		columns;
+	size_t	rows;
+	size_t	columns;
 }	t_map;
 
 typedef struct s_cl

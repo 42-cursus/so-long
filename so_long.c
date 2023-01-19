@@ -49,7 +49,7 @@ using ESCAPE or the X on the window must quit in a clean way
 
 void	free_map(t_cl *info)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (i < info->map.rows)
