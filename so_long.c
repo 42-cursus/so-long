@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 00:18:09 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 11:17:58 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,6 @@ use WASD to move
 using ESCAPE or the X on the window must quit in a clean way
  */
 
-void	free_memory(t_cl *info)
-{
-	free_map(info);
-	free(info);
-}
-
 void	free_map(t_cl *info)
 {
 	size_t	i;
@@ -63,6 +57,12 @@ void	free_map(t_cl *info)
 		free(info->map.map_array[i++]);
 	}
 	free(info->map.map_array);
+}
+
+void	free_memory(t_cl *info)
+{
+	free_map(info);
+	free(info);
 }
 
 void display_error(t_cl *info, int error_type)
