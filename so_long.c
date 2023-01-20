@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 11:17:58 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 16:52:47 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,34 @@ void display_error(t_cl *info, int error_type)
 	exit(EXIT_FAILURE);
 }
 
+void	count_poi(t_cl *info)
+{
+	int	i;
+	int	j;
+
+	info->map.ct_player = 0;
+	info->map.ct_exit = 0;
+	info->map.ct_collectible = 0;
+	i = 0;
+	while (info->map.map_array[i])
+	{
+		j = 0;
+		while (info->map.map_array[i][j])
+		{
+			if (info->map.map_array[i][j] == 'P')
+				info->map.ct_player++;
+			if (info->map.map_array[i][j] == 'E')
+				info->map.ct_exit++;
+			if (info->map.map_array[i][j] == 'C')
+				info->map.ct_collectible++;
+			j++;
+		}
+		i++;
+	}
+	ft_printf("player count = %d\n", info->map.ct_player);
+	ft_printf("exit count = %d\n", info->map.ct_exit);
+	ft_printf("collectible count = %d\n", info->map.ct_collectible);
+}
 
 void	check_empty_line(t_cl *info, int rows)
 {
@@ -128,6 +156,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 	while (rows--) // TODO: compter le nb de colonnes ici et check si elles sont egales
 	{
 		line = get_next_line(fd);
+		//ft_printf("%p\n", get_next_line(fd));
 		if (line[ft_strlen(line) - 1] == '\n')
 			line[ft_strlen(line) - 1] = '\0';
 		ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
@@ -147,6 +176,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 	close(fd);
 
 	ft_printf("map rows = %d\n", info->map.rows);
+	count_poi(info);
 }
 
 /**
@@ -215,7 +245,7 @@ void	check_map(t_cl *info, char *arg)
 
 int	main(int argc, char **argv)
 {
-	t_cl *info;
+	t_cl	*info;
 
 	info = malloc(sizeof(t_cl)); // pour malloc la structure
 	if (!info)
