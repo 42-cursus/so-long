@@ -64,9 +64,9 @@ typedef struct s_map
 	char	**map_array;
 	size_t	rows;
 	size_t	columns;
-	size_t	player;
-	size_t	exit;
-	size_t	collectible;
+	size_t	ct_player;
+	size_t	ct_exit;
+	size_t	ct_collectible;
 }	t_map;
 
 typedef struct s_cl
