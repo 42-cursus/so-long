@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 00:16:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 11:06:52 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,27 +26,14 @@
 	# define KEY_Q				113
 	# define KEY_ESC  			65307
 #else
-	# define KEY_W				119
-	# define KEY_A				97
-	# define KEY_S				115
-	# define KEY_D				100
+	# define KEY_W				13
+	# define KEY_A				0
+	# define KEY_S				1
+	# define KEY_D				2
 
-	# define KEY_Q				113
-	# define KEY_ESC  			65307
+	# define KEY_Q				12
+	# define KEY_ESC  			53
 #endif
-
-# define KEY_W				119
-# define KEY_A				97
-# define KEY_S				115
-# define KEY_D				100
-
-# define KEY_UP  			65362
-# define KEY_LEFT  			65361
-# define KEY_RIGHT 			65363
-# define KEY_DOWN  			65364
-
-# define KEY_Q				113
-# define KEY_ESC  			65307
 
 # define IMG_HEIGHT			32
 # define IMG_WIDTH			32
@@ -67,7 +54,6 @@
 # define COLLECT			'C'
 # define FLOOR				'0'
 # define WALL				'1'
-
 
 # define RED_BG	"\033[1;41m"
 # define RED_FG	"\033[1;31m"
