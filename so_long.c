@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 17:37:16 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 17:44:55 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,11 @@ void	count_poi(t_cl *info)
 		while (info->map.map_array[i][j])
 		{
 			if (info->map.map_array[i][j] == 'P')
+			{
+				info->p_pos.x = j;
+				info->p_pos.y = i;
 				info->map.ct_player++;
+			}
 			if (info->map.map_array[i][j] == 'E')
 				info->map.ct_exit++;
 			if (info->map.map_array[i][j] == 'C')
@@ -114,6 +118,7 @@ void	count_poi(t_cl *info)
 		i++;
 	}
 	ft_printf("player count = %d\n", info->map.ct_player);
+	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	ft_printf("exit count = %d\n", info->map.ct_exit);
 	ft_printf("collectible count = %d\n", info->map.ct_collectible);
 }
@@ -168,7 +173,7 @@ void	init_map(t_cl *info, char *arg, int rows)
 		//ft_printf("%p\n", get_next_line(fd));
 		if (line[ft_strlen(line) - 1] == '\n')
 			line[ft_strlen(line) - 1] = '\0';
-		ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
+		//ft_printf("line = '%s', len = %d\n", line, ft_strlen(line));
 		if(ft_strlen(line) != info->map.columns)
 		{
 			ft_printf("ft_strlen(line)=%d != info->map.columns=%d\n", ft_strlen(line), info->map.columns);
