@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 16:52:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/20 17:37:16 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,10 +76,9 @@ void display_error(t_cl *info, int error_type)
 	error[3] = "Map path is invalid";
 	error[4] = "Map shape is wrong";
 	error[5] = "Map isn't bordered by walls";
-	error[6] = "Error 6 occurred";
-	error[7] = "Error 7 occurred";
-	error[8] = "Error 8 occurred";
-
+	error[6] = "Hey this is a single-player game!";
+	error[7] = "Invalid amount of exit, only one required";
+	error[8] = "Invalid amount of collectible, there must be at least one";
 	// check if map is allocated
 	if (info->map_alloc)
 		free_map(info);
@@ -117,6 +116,16 @@ void	count_poi(t_cl *info)
 	ft_printf("player count = %d\n", info->map.ct_player);
 	ft_printf("exit count = %d\n", info->map.ct_exit);
 	ft_printf("collectible count = %d\n", info->map.ct_collectible);
+}
+
+void	check_poi(t_cl *info)
+{
+	if (info->map.ct_player != 1)
+		display_error(info, 6);
+	if (info->map.ct_exit != 1)
+		display_error(info, 7);
+	if (info->map.ct_collectible <= 1)
+		display_error(info, 8);
 }
 
 void	check_empty_line(t_cl *info, int rows)
