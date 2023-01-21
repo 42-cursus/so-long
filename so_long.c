@@ -181,8 +181,7 @@ void	count_poi(t_cl *info)
 	// ft_printf("exit count = %d\n", info->map.ct_exit);
 	// ft_printf("collectible count = %d\n", info->map.ct_collectible);
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
-	ft_printf("exit count = %d\n", info->map.ct_exit);
-	ft_printf("collectible count = %d\n", info->map.ct_collectible);
+	check_poi(info);
 }
 
 void	check_poi(t_cl *info)
