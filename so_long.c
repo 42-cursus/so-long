@@ -194,26 +194,6 @@ void	check_poi(t_cl *info)
 		display_error(info, 8);
 }
 
-// copy the map structure here
-void	copy_map()
-{
-
-}
-
-void	backtracking_move(x, y, map)
-{
-	if x y != 1 or !*
-}
-
-void	backtracking()
-{
-	if (backtracking_move(x, y - 1, map))
-		backtracking
-	backtracking_move(x, y + 1, map)
-	backtracking_move(x - 1, y, map)
-	backtracking_move(x + 1, y, map)
-}
-
 void	check_empty_line(t_cl *info, int rows)
 {
 	int	i;
