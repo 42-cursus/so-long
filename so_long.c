@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/21 17:38:18 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/21 17:41:40 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -183,16 +183,6 @@ void	count_poi(t_cl *info)
 	// ft_printf("collectible count = %d\n", info->map.ct_collectible);
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	check_poi(info);
-}
-
-void	check_poi(t_cl *info)
-{
-	if (info->map.ct_player != 1)
-		display_error(info, 6);
-	if (info->map.ct_exit != 1)
-		display_error(info, 7);
-	if (info->map.ct_collectible <= 1)
-		display_error(info, 8);
 }
 
 void	check_empty_line(t_cl *info, int rows)
