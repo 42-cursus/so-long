@@ -252,7 +252,6 @@ void	init_map(t_cl *info, char *arg, int rows)
 	close(fd);
 
 	ft_printf("map rows = %d\n", info->map.rows);
-	count_poi(info);
 }
 
 /**
