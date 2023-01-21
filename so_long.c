@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 18:22:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/21 17:38:18 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -330,6 +330,18 @@ int	main(int argc, char **argv)
 
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
+
+
+	count_poi(info);
+	ft_printf("POI passed\n");
+
+	if (info->map.ct_exit == 0 && info->map.ct_collectible == 0)
+		ft_printf("backtrack passed\n");
+	else
+	{
+		ft_printf("Counts: P=%d, E=%d, C=%d\n", info->map.ct_player, info->map.ct_exit, info->map.ct_collectible);
+		display_error(info, 8); //error message for not reachable exits or collectibles
+	}
 
 	free_memory(info);
 	return (0);
