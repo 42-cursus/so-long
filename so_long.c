@@ -48,6 +48,7 @@ using ESCAPE or the X on the window must quit in a clean way
 
 void	free_map(t_cl *info)
 {
+	ft_printf("\n----- FREE MAP -----\n");
 	size_t	i;
 
 	i = 0;
