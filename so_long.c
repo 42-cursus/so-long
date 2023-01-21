@@ -65,6 +65,19 @@ void	free_memory(t_cl *info)
 	free(info);
 }
 
+void	print_map(char **map_array)
+{
+	int	i;
+
+	i = 0;
+	ft_printf("\n");
+	while (map_array[i])
+	{
+		ft_printf("%d = %s\n", i, map_array[i]);
+		i++;
+	}
+}
+
 void display_error(t_cl *info, int error_type)
 {
 	char *error[10];
