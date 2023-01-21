@@ -67,7 +67,7 @@ void	free_memory(t_cl *info)
 
 void display_error(t_cl *info, int error_type)
 {
-	char *error[9];
+	char *error[10];
 
 	// need to check if malloc
 	error[0] = "Malloc failed to allocate a memory space";
@@ -79,6 +79,7 @@ void display_error(t_cl *info, int error_type)
 	error[6] = "Hey this is a single-player game!";
 	error[7] = "Invalid amount of exit, only one required";
 	error[8] = "Invalid amount of collectible, there must be at least one";
+	error[8] = "Every POI is not reachable";
 	// check if map is allocated
 	if (info->map_alloc)
 		free_map(info);
