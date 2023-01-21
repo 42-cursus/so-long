@@ -103,6 +103,37 @@ void display_error(t_cl *info, int error_type)
 	exit(EXIT_FAILURE);
 }
 
+int	is_wall(t_map map, int x, int y) {
+    if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
+		return 1;
+    return 0;
+}
+
+// doesnt take the pointer of info
+void	backtrack(t_cl info, int x, int y)
+{
+	ft_printf("\n----- BACKTRACK -----\n");
+    t_map map;
+
+	map = info.map;
+	// ft_printf("init map copy\n");
+	print_map(map.map_array);
+
+    if (is_wall(map, x, y))
+		return;
+	// 	// display_error(&info, 9);
+    if (map.map_array[y][x] == 'E')
+		info.map.ct_exit--;
+    if (map.map_array[y][x] == 'C')
+		info.map.ct_collectible--;
+    map.map_array[y][x] = '!';
+    backtrack(info, x - 1, y);
+    backtrack(info, x + 1, y);
+    backtrack(info, x, y - 1);
+    backtrack(info, x, y + 1);
+	print_map(map.map_array);
+}
+
 void	count_poi(t_cl *info)
 {
 	int	i;
