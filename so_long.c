@@ -135,6 +135,20 @@ void	backtrack(t_cl info, int x, int y)
 	print_map(map.map_array);
 }
 
+void	check_poi(t_cl *info)
+{
+	ft_printf("\n----- CHECK POI -----\n");
+	if (info->map.ct_player != 1)
+		display_error(info, 6);
+	if (info->map.ct_exit != 1)
+		display_error(info, 7);
+	if (info->map.ct_collectible < 1)
+		display_error(info, 8);
+	ft_printf("Counts: P=%d, E=%d, C=%d\n", info->map.ct_player, info->map.ct_exit, info->map.ct_collectible);
+	// ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
+	backtrack(*info, info->p_pos.x, info->p_pos.y);
+}
+
 void	count_poi(t_cl *info)
 {
 	int	i;
@@ -163,7 +177,9 @@ void	count_poi(t_cl *info)
 		}
 		i++;
 	}
-	ft_printf("player count = %d\n", info->map.ct_player);
+	// ft_printf("player count = %d\n", info->map.ct_player);
+	// ft_printf("exit count = %d\n", info->map.ct_exit);
+	// ft_printf("collectible count = %d\n", info->map.ct_collectible);
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	ft_printf("exit count = %d\n", info->map.ct_exit);
 	ft_printf("collectible count = %d\n", info->map.ct_collectible);
