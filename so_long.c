@@ -151,6 +151,7 @@ void	check_poi(t_cl *info)
 
 void	count_poi(t_cl *info)
 {
+	ft_printf("\n----- COUNT POI -----\n");
 	int	i;
 	int	j;
 
