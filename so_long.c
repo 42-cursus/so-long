@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/21 17:41:40 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/22 23:54:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,22 +111,25 @@ int	is_wall(t_map map, int x, int y) {
 }
 
 // doesnt take the pointer of info
-void	backtrack(t_cl info, int x, int y)
+// need to copy the map instead
+void	backtrack(t_cl *info, int x, int y)
 {
-	ft_printf("\n----- BACKTRACK -----\n");
+	// ft_printf("\n----- BACKTRACK %s-----\n", code);
     t_map map;
 
-	map = info.map;
+	map = info->map;
 	// ft_printf("init map copy\n");
-	print_map(map.map_array);
+	// print_map(map.map_array);
 
-    if (is_wall(map, x, y))
+    // if (is_wall(map, x, y))
+    if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
 		return;
 	// 	// display_error(&info, 9);
     if (map.map_array[y][x] == 'E')
-		info.map.ct_exit--;
+		info->map.ct_exit--;
     if (map.map_array[y][x] == 'C')
-		info.map.ct_collectible--;
+		info->map.ct_collectible--;
+	ft_printf("collectible = %d\n", info->map.ct_collectible);
     map.map_array[y][x] = '!';
     backtrack(info, x - 1, y);
     backtrack(info, x + 1, y);
@@ -146,7 +149,6 @@ void	check_poi(t_cl *info)
 		display_error(info, 8);
 	ft_printf("Counts: P=%d, E=%d, C=%d\n", info->map.ct_player, info->map.ct_exit, info->map.ct_collectible);
 	// ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
-	backtrack(*info, info->p_pos.x, info->p_pos.y);
 }
 
 void	count_poi(t_cl *info)
@@ -325,6 +327,7 @@ int	main(int argc, char **argv)
 	count_poi(info);
 	ft_printf("POI passed\n");
 
+	backtrack(info, info->p_pos.x, info->p_pos.y);
 	if (info->map.ct_exit == 0 && info->map.ct_collectible == 0)
 		ft_printf("backtrack passed\n");
 	else
