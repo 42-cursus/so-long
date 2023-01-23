@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 15:42:16 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 15:45:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,7 +131,7 @@ void	backtrack(t_cl *info, int x, int y)
 	backtrack(info, x + 1, y);
 	backtrack(info, x, y - 1);
 	backtrack(info, x, y + 1);
-	print_map(map.map_array);
+	print_map(info->map_copy.map_array);
 }
 
 void	copy_map(t_cl *info)
