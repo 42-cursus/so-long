@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 13:56:41 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 14:00:12 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,33 +110,6 @@ int	is_wall(t_map map, int x, int y) {
     return 0;
 }
 
-void	copy_map(t_cl *info)
-{
-	size_t	i;
-	t_map	map_copy;
-
-	info->map_copy.map_array = malloc(sizeof(char*) * (info->map.rows + 1));
-	if (!info->map_copy.map_array)
-		display_error(info, 0);
-	map_copy = info->map_copy;
-	i = 0;
-	while (i < info->map.rows)
-	{
-		map_copy.map_array[i] = ft_strdup(info->map.map_array[i]);
-		if (!map_copy.map_array)
-			display_error(info, 0);
-		i++;
-	}
-	map_copy.ct_exit = info->map.ct_exit;
-	map_copy.ct_collectible = info->map.ct_collectible;
-
-	backtrack(info, info->p_pos.x, info->p_pos.y);
-	i = 0;
-	while (i < info->map.rows)
-		free(map_copy.map_array[i++]);
-	free(info->map_copy.map_array);
-}
-
 // doesnt take the pointer of info
 // need to copy the map instead
 void	backtrack(t_cl *info, int x, int y)
@@ -163,6 +136,33 @@ void	backtrack(t_cl *info, int x, int y)
     backtrack(info, x, y - 1);
     backtrack(info, x, y + 1);
 	print_map(map.map_array);
+}
+
+void	copy_map(t_cl *info)
+{
+	size_t	i;
+	t_map	map_copy;
+
+	info->map_copy.map_array = malloc(sizeof(char*) * (info->map.rows + 1));
+	if (!info->map_copy.map_array)
+		display_error(info, 0);
+	map_copy = info->map_copy;
+	i = 0;
+	while (i < info->map.rows)
+	{
+		map_copy.map_array[i] = ft_strdup(info->map.map_array[i]);
+		if (!map_copy.map_array)
+			display_error(info, 0);
+		i++;
+	}
+	map_copy.ct_exit = info->map.ct_exit;
+	map_copy.ct_collectible = info->map.ct_collectible;
+
+	backtrack(info, info->p_pos.x, info->p_pos.y);
+	i = 0;
+	while (i < info->map.rows)
+		free(map_copy.map_array[i++]);
+	free(info->map_copy.map_array);
 }
 
 void	check_poi(t_cl *info)
