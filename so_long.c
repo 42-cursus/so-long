@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 15:45:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 15:49:12 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,24 +27,6 @@
 ⠄⠄⣀⣀⡙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⢛⣩⠤⠾⠄⠛⠋⠉⢉
 ⠄⠺⠿⠛⠛⠃⠄⠉⠙⠛⠛⠻⠿⠿⠿⠟⠛⠛⠛⠉⠁⠄⠄⣀⣀⣠⣤⣠⣴⣶⣼⣿
 */
-
-/*
-// 1 arg *.ber
-// file exist
-map rectangle
-bordee de murs
-contient que 0 1 E C P
-1 START (P)
-1 COLLECTIBLE (C)
-1 EXIT (E)
-map finissable (backtracking)
- */
-
-/*
-pour escape, doit collecter tous les collectibles
-use WASD to move
-using ESCAPE or the X on the window must quit in a clean way
- */
 
 void	free_map(t_cl *info)
 {
@@ -110,8 +92,6 @@ int	is_wall(t_map map, int x, int y) {
 	return 0;
 }
 
-// doesnt take the pointer of info
-// need to copy the map instead
 void	backtrack(t_cl *info, int x, int y)
 {
 	// ft_printf("\n----- BACKTRACK %s-----\n", code);
@@ -121,7 +101,6 @@ void	backtrack(t_cl *info, int x, int y)
 
 	if (info->map_copy.map_array[y][x] == '1' || info->map_copy.map_array[y][x] == '!')
 		return;
-	 	// display_error(&info, 9);
 	if (info->map_copy.map_array[y][x] == 'E')
 		info->map_copy.ct_exit--;
 	if (info->map_copy.map_array[y][x] == 'C')
