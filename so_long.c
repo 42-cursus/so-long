@@ -144,19 +144,27 @@ void	copy_map(t_cl *info)
 	i = 0;
 	while (i < info->map.rows)
 	{
-		map_copy.map_array[i] = ft_strdup(info->map.map_array[i]);
-		if (!map_copy.map_array)
+		info->map_copy.map_array[i] = ft_strdup(info->map.map_array[i]);
+		if (!info->map_copy.map_array)
 			display_error(info, 0);
 		i++;
 	}
-	map_copy.ct_exit = info->map.ct_exit;
-	map_copy.ct_collectible = info->map.ct_collectible;
+	info->map_copy.ct_exit = info->map.ct_exit;
+	info->map_copy.ct_collectible = info->map.ct_collectible;
+	ft_printf("collectible = %d, real =  %d\n", info->map_copy.ct_collectible, info->map.ct_collectible);
+	ft_printf("exit = %d, real =  %d\n", info->map_copy.ct_exit, info->map.ct_exit);
 
 	backtrack(info, info->p_pos.x, info->p_pos.y);
+	ft_printf("collectible = %d, real =  %d\n", info->map_copy.ct_collectible, info->map.ct_collectible);
+	ft_printf("exit = %d, real =  %d\n", info->map_copy.ct_exit, info->map.ct_exit);
+
 	i = 0;
 	while (i < info->map.rows)
-		free(map_copy.map_array[i++]);
+		free(info->map_copy.map_array[i++]);
 	free(info->map_copy.map_array);
+
+	if (info->map_copy.ct_exit != 0 || info->map_copy.ct_collectible != 0)
+		display_error(info, 8); //error message for not reachable exits or collectibles
 }
 
 void	check_poi(t_cl *info)
