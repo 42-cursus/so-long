@@ -139,12 +139,10 @@ void	backtrack(t_cl *info, int x, int y)
 void	copy_map(t_cl *info)
 {
 	size_t	i;
-	t_map	map_copy;
 
 	info->map_copy.map_array = malloc(sizeof(char*) * (info->map.rows + 1));
 	if (!info->map_copy.map_array)
 		display_error(info, 0);
-	map_copy = info->map_copy;
 	i = 0;
 	while (i < info->map.rows)
 	{
