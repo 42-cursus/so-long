@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 17:34:06 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 18:07:27 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@
 # define IMG_HEIGHT			32
 # define IMG_WIDTH			32
 
+# define PLAYER_IDLE_XPM	"assets/sprites/player-idle.xpm"
 # define PLAYER_FRONT_XPM	"assets/sprites/player-front.xpm"
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
 # define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
@@ -88,6 +89,8 @@ typedef struct s_img
 	void	*collectible;
 	void	*wall;
 	void	*floor;
+	int		height;
+	int		width;
 }	t_img;
 
 typedef struct s_cl
