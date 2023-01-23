@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 18:02:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 18:24:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -323,7 +323,11 @@ void	init_mlx(t_cl *info)
 	info->mlx.ptr = mlx_init();
 	info->mlx.win = mlx_new_window(info->mlx.ptr, info->map.columns * IMG_WIDTH, info->map.rows * IMG_HEIGHT, "so_long - croy 42");
 	info->img.player = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->img.player, 0, 0);
+	info->img.exit = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
+	info->img.collectible = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
+	info->img.floor = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
+	info->img.wall = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->img.player, i * , j * );
 	mlx_loop(info->mlx.ptr);
 }
 
