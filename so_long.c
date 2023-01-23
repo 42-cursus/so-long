@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 15:49:12 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 18:02:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -318,6 +318,15 @@ void	check_map(t_cl *info, char *arg)
 	check_map_exist(info, arg);
 }
 
+void	init_mlx(t_cl *info)
+{
+	info->mlx.ptr = mlx_init();
+	info->mlx.win = mlx_new_window(info->mlx.ptr, info->map.columns * IMG_WIDTH, info->map.rows * IMG_HEIGHT, "so_long - croy 42");
+	info->img.player = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->img.player, 0, 0);
+	mlx_loop(info->mlx.ptr);
+}
+
 int	main(int argc, char **argv)
 {
 	t_cl	*info;
@@ -338,6 +347,9 @@ int	main(int argc, char **argv)
 	// make a copy of the map
 	copy_map(info);
 	ft_printf("backtrack passed\n");
+
+	init_mlx(info);
+	ft_printf("mlx init passed\n");
 
 	free_memory(info);
 	return (0);
