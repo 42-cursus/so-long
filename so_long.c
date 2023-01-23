@@ -115,9 +115,7 @@ int	is_wall(t_map map, int x, int y) {
 void	backtrack(t_cl *info, int x, int y)
 {
 	// ft_printf("\n----- BACKTRACK %s-----\n", code);
-    t_map map;
 
-	map = info->map;
 	// ft_printf("init map copy\n");
 	// print_map(map.map_array);
 
