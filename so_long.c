@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/22 23:54:06 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 13:56:41 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,33 @@ int	is_wall(t_map map, int x, int y) {
     if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
 		return 1;
     return 0;
+}
+
+void	copy_map(t_cl *info)
+{
+	size_t	i;
+	t_map	map_copy;
+
+	info->map_copy.map_array = malloc(sizeof(char*) * (info->map.rows + 1));
+	if (!info->map_copy.map_array)
+		display_error(info, 0);
+	map_copy = info->map_copy;
+	i = 0;
+	while (i < info->map.rows)
+	{
+		map_copy.map_array[i] = ft_strdup(info->map.map_array[i]);
+		if (!map_copy.map_array)
+			display_error(info, 0);
+		i++;
+	}
+	map_copy.ct_exit = info->map.ct_exit;
+	map_copy.ct_collectible = info->map.ct_collectible;
+
+	backtrack(info, info->p_pos.x, info->p_pos.y);
+	i = 0;
+	while (i < info->map.rows)
+		free(map_copy.map_array[i++]);
+	free(info->map_copy.map_array);
 }
 
 // doesnt take the pointer of info
@@ -327,7 +354,8 @@ int	main(int argc, char **argv)
 	count_poi(info);
 	ft_printf("POI passed\n");
 
-	backtrack(info, info->p_pos.x, info->p_pos.y);
+	// make a copy of the map
+	copy_map(info);
 	if (info->map.ct_exit == 0 && info->map.ct_collectible == 0)
 		ft_printf("backtrack passed\n");
 	else

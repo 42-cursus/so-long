@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/20 17:36:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 13:41:05 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ typedef struct s_cl
 {
 	int		map_alloc;
 	t_map	map;
+	t_map	map_copy;
 	t_p_pos	p_pos;
 }	t_cl;
 
