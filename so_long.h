@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 17:30:03 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/23 17:34:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,15 @@ typedef struct s_mlx
 	void	*win;
 }	t_mlx;
 
+typedef struct s_img
+{
+	void	*player;
+	void	*exit;
+	void	*collectible;
+	void	*wall;
+	void	*floor;
+}	t_img;
+
 typedef struct s_cl
 {
 	int		map_alloc;
@@ -88,6 +97,7 @@ typedef struct s_cl
 	t_map	map_copy;
 	t_p_pos	p_pos;
 	t_mlx	mlx;
+	t_img	img;
 }	t_cl;
 
 #endif
