@@ -119,20 +119,18 @@ void	backtrack(t_cl *info, int x, int y)
 	// ft_printf("init map copy\n");
 	// print_map(map.map_array);
 
-    // if (is_wall(map, x, y))
-    if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
+	if (info->map_copy.map_array[y][x] == '1' || info->map_copy.map_array[y][x] == '!')
 		return;
-	// 	// display_error(&info, 9);
-    if (map.map_array[y][x] == 'E')
-		info->map.ct_exit--;
-    if (map.map_array[y][x] == 'C')
-		info->map.ct_collectible--;
-	ft_printf("collectible = %d\n", info->map.ct_collectible);
-    map.map_array[y][x] = '!';
-    backtrack(info, x - 1, y);
-    backtrack(info, x + 1, y);
-    backtrack(info, x, y - 1);
-    backtrack(info, x, y + 1);
+	 	// display_error(&info, 9);
+	if (info->map_copy.map_array[y][x] == 'E')
+		info->map_copy.ct_exit--;
+	if (info->map_copy.map_array[y][x] == 'C')
+		info->map_copy.ct_collectible--;
+	info->map_copy.map_array[y][x] = '!';
+	backtrack(info, x - 1, y);
+	backtrack(info, x + 1, y);
+	backtrack(info, x, y - 1);
+	backtrack(info, x, y + 1);
 	print_map(map.map_array);
 }
 
