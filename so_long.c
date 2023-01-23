@@ -98,16 +98,16 @@ void display_error(t_cl *info, int error_type)
 	if (info->map_alloc)
 		free_map(info);
 	free(info);
-    ft_putendl_fd(RED_BG"Error"RESET RED_FG, 2);
-    ft_putendl_fd(error[error_type], 2);
-    ft_putstr_fd(RESET"", 2); // may remove this if not needed
+	ft_putendl_fd(RED_BG"Error"RESET RED_FG, 2);
+	ft_putendl_fd(error[error_type], 2);
+	ft_putstr_fd(RESET"", 2); // may remove this if not needed
 	exit(EXIT_FAILURE);
 }
 
 int	is_wall(t_map map, int x, int y) {
-    if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
+	if (map.map_array[y][x] == '1' || map.map_array[y][x] == '!')
 		return 1;
-    return 0;
+	return 0;
 }
 
 // doesnt take the pointer of info
