@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 14:24:30 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 14:50:01 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -368,6 +368,34 @@ void	init_sprite(t_data *info)
 	info->wall = assign_xpm(info, WALL_XPM);
 }
 
+// maybe create extra fn for put image
+void	render_sprite(t_data *info)
+{
+	size_t	x;
+	size_t	y;
+
+	y = 0;
+	while (y < info->map.rows)
+	{
+		x = 0;
+		while (x < info->map.columns)
+		{
+			if (info->map.map_array[y][x] == 'P')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == 'C')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->collectible.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == 'E')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->exit.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == '0')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == '1')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->wall.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			x++;
+		}
+	y++;
+	}
+}
+
 int	main(int argc, char **argv)
 {
 	t_data	*info;
@@ -395,7 +423,8 @@ int	main(int argc, char **argv)
 	init_sprite(info);
 	ft_printf("init sprite passed\n");
 
-	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, 0, 0);
+	render_sprite(info);
+	ft_printf("render sprite passed\n");
 
 	mlx_loop(info->mlx.ptr);
 
