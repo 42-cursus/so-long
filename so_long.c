@@ -375,6 +375,7 @@ int	render_sprite(t_data *info)
 	size_t	y;
 
 	y = 0;
+	// put animation(s) fn here
 	while (y < info->map.rows)
 	{
 		x = 0;
