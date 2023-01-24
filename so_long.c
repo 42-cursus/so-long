@@ -362,10 +362,10 @@ t_img	assign_xpm(t_data *info, char *filename)
 void	init_sprite(t_data *info)
 {
 	info->player_idle = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->collectible = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->exit = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->floor = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->wall = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->collectible = assign_xpm(info, COLLECTIBLE_XPM);
+	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
+	info->floor = assign_xpm(info, FLOOR_XPM);
+	info->wall = assign_xpm(info, WALL_XPM);
 }
 
 int	main(int argc, char **argv)
