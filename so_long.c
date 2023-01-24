@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:05:27 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:11:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -347,8 +347,6 @@ void	init_mlx(t_cl *info)
 		free(info->mlx.ptr);
 		display_error(info, 9);
 	}
-	// mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle, 0, 0);
-	mlx_loop(info->mlx.ptr);
 }
 
 t_img	assign_xpm(t_cl *info, char *filename)
@@ -393,6 +391,13 @@ int	main(int argc, char **argv)
 
 	init_mlx(info);
 	ft_printf("mlx init passed\n");
+
+	init_sprite(info);
+	ft_printf("init sprite passed\n");
+
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, 0, 0);
+
+	mlx_loop(info->mlx.ptr);
 
 	free_memory(info);
 	return (0);
