@@ -61,7 +61,7 @@ void	free_memory(t_data *info)
 	destroy_image(info);
 	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
 	free(info->mlx.ptr);
-	free(info);
+	//free(info);
 }
 
 void	print_map(char **map_array)
