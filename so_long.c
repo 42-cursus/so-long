@@ -126,7 +126,7 @@ void	backtrack(t_cl *info, int x, int y)
 	backtrack(info, x + 1, y);
 	backtrack(info, x, y - 1);
 	backtrack(info, x, y + 1);
-	print_map(info->map_copy.map_array);
+	// print_map(info->map_copy.map_array);
 }
 
 void	copy_map(t_cl *info)
