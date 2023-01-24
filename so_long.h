@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:06:29 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:15:20 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ typedef struct s_img
 typedef struct s_data
 {
 	int		map_alloc;
+	int		player_direction;
+	int		movement_count;
 	t_map	map;
 	t_map	map_copy;
 	t_p_pos	p_pos;
