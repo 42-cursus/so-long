@@ -427,7 +427,8 @@ int	main(int argc, char **argv)
 	init_sprite(info);
 	ft_printf("init sprite passed\n");
 
-	render_sprite(info);
+	//render_sprite(info);
+	mlx_loop_hook(info->mlx.ptr, render_sprite, info);
 	ft_printf("render sprite passed\n");
 
 	mlx_loop(info->mlx.ptr);
