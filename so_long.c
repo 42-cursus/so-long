@@ -369,7 +369,7 @@ void	init_sprite(t_data *info)
 }
 
 // maybe create extra fn for put image
-void	render_sprite(t_data *info)
+int	render_sprite(t_data *info)
 {
 	size_t	x;
 	size_t	y;
@@ -393,6 +393,7 @@ void	render_sprite(t_data *info)
 		}
 	y++;
 	}
+	return (0);
 }
 
 int	main(int argc, char **argv)
