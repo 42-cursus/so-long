@@ -380,23 +380,13 @@ void	render_sprite(t_data *info)
 		x = 0;
 		while (x < info->map.columns)
 		{
+			mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 			if (info->map.map_array[y][x] == 'P')
-			{
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			}
 			else if (info->map.map_array[y][x] == 'C')
-			{
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->collectible.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			}
 			else if (info->map.map_array[y][x] == 'E')
-			{
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->exit.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			}
-			else if (info->map.map_array[y][x] == '0')
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 			else if (info->map.map_array[y][x] == '1')
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->wall.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 			x++;
