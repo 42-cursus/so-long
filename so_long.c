@@ -400,6 +400,45 @@ int	render_sprite(t_data *info)
 	return (0);
 }
 
+void	move_player(t_data *info, int x, int y)
+{
+	//if (info->map.map_array[y][x] == 'C')
+	ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
+	ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
+	//ft_printf("collectible = %d\n", info->map.ct_collectible);
+	if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] != '1')
+	{
+		info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
+		info->p_pos.x += x;
+		info->p_pos.y += y;
+		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
+		info->movement_count += 1;
+		ft_printf("ok to move\n");
+	}
+	else
+		ft_printf("c un mur boloss\n");
+	//else animation ?
+}
+
+int	test(int keycode, t_data *info)
+{
+	if (keycode == KEY_Q || keycode == KEY_ESC)
+		free_memory(info);
+	else if (keycode == KEY_W)
+		move_player(info, 0, -1);
+	else if (keycode == KEY_S)
+		move_player(info, 0, 1);
+	else if (keycode == KEY_A)
+		move_player(info, -1, 0);
+	else if (keycode == KEY_D)
+		move_player(info, 1, 0);
+
+
+	//ft_printf("keycode = %d\n", keycode);
+	(void) info;
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
 	t_data	*info;
