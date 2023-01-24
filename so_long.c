@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:49:04 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 14:24:30 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 ⠄⠺⠿⠛⠛⠃⠄⠉⠙⠛⠛⠻⠿⠿⠿⠟⠛⠛⠛⠉⠁⠄⠄⣀⣀⣠⣤⣠⣴⣶⣼⣿
 */
 
-void	free_map(t_cl *info)
+void	free_map(t_data *info)
 {
 	ft_printf("\n----- FREE MAP -----\n");
 	size_t	i;
@@ -42,7 +42,7 @@ void	free_map(t_cl *info)
 	free(info->map.map_array);
 }
 
-void	destroy_image(t_cl *info)
+void	destroy_image(t_data *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_up.xpm);
@@ -55,7 +55,7 @@ void	destroy_image(t_cl *info)
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
 }
 
-void	free_memory(t_cl *info)
+void	free_memory(t_data *info)
 {
 	free_map(info);
 	destroy_image(info);
@@ -77,7 +77,7 @@ void	print_map(char **map_array)
 	}
 }
 
-void display_error(t_cl *info, int error_type)
+void display_error(t_data *info, int error_type)
 {
 	char *error[11];
 
@@ -110,7 +110,7 @@ int	is_wall(t_map map, int x, int y) {
 	return 0;
 }
 
-void	backtrack(t_cl *info, int x, int y)
+void	backtrack(t_data *info, int x, int y)
 {
 	// ft_printf("\n----- BACKTRACK %s-----\n", code);
 
@@ -131,7 +131,7 @@ void	backtrack(t_cl *info, int x, int y)
 	// print_map(info->map_copy.map_array);
 }
 
-void	copy_map(t_cl *info)
+void	copy_map(t_data *info)
 {
 	size_t	i;
 
@@ -164,7 +164,7 @@ void	copy_map(t_cl *info)
 		display_error(info, 8); //error message for not reachable exits or collectibles
 }
 
-void	check_poi(t_cl *info)
+void	check_poi(t_data *info)
 {
 	ft_printf("\n----- CHECK POI -----\n");
 	if (info->map.ct_player != 1)
@@ -177,7 +177,7 @@ void	check_poi(t_cl *info)
 	// ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 }
 
-void	count_poi(t_cl *info)
+void	count_poi(t_data *info)
 {
 	ft_printf("\n----- COUNT POI -----\n");
 	int	i;
@@ -213,7 +213,7 @@ void	count_poi(t_cl *info)
 	check_poi(info);
 }
 
-void	check_empty_line(t_cl *info, int rows)
+void	check_empty_line(t_data *info, int rows)
 {
 	int	i;
 
@@ -234,7 +234,7 @@ void	check_empty_line(t_cl *info, int rows)
 	}
 }
 
-void	init_map(t_cl *info, char *arg, int rows)
+void	init_map(t_data *info, char *arg, int rows)
 {
 	int		i;
 	int		fd;
@@ -278,7 +278,7 @@ void	init_map(t_cl *info, char *arg, int rows)
  * @param info structure containing info about the program
  * @param arg path of the map passed when executing the program
  */
-void	check_map_exist(t_cl *info, char *arg)
+void	check_map_exist(t_data *info, char *arg)
 {
 	int		fd;
 	size_t	rows;
@@ -318,7 +318,7 @@ void	check_map_exist(t_cl *info, char *arg)
  * @param info structure containing info about the program
  * @param arg path of the map passed when executing the program
  */
-void	check_map(t_cl *info, char *arg)
+void	check_map(t_data *info, char *arg)
 {
 	int		len;
 	char	*map_file;
@@ -336,7 +336,7 @@ void	check_map(t_cl *info, char *arg)
 	check_map_exist(info, arg);
 }
 
-void	init_mlx(t_cl *info)
+void	init_mlx(t_data *info)
 {
 	info->mlx.ptr = mlx_init();
 	// info->mlx.win = NULL;
@@ -349,7 +349,7 @@ void	init_mlx(t_cl *info)
 	}
 }
 
-t_img	assign_xpm(t_cl *info, char *filename)
+t_img	assign_xpm(t_data *info, char *filename)
 {
 	t_img sprite;
 
@@ -359,7 +359,7 @@ t_img	assign_xpm(t_cl *info, char *filename)
 	return (sprite);
 }
 
-void	init_sprite(t_cl *info)
+void	init_sprite(t_data *info)
 {
 	info->player_idle = assign_xpm(info, PLAYER_IDLE_XPM);
 	info->collectible = assign_xpm(info, PLAYER_IDLE_XPM);
@@ -370,9 +370,9 @@ void	init_sprite(t_cl *info)
 
 int	main(int argc, char **argv)
 {
-	t_cl	*info;
+	t_data	*info;
 
-	info = malloc(sizeof(t_cl)); // pour malloc la structure
+	info = malloc(sizeof(t_data)); // pour malloc la structure
 	if (!info)
 		display_error(info, 0);
 	if (argc != 2)
