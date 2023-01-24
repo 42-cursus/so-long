@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 18:45:09 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 11:00:43 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ typedef struct s_player
 	int	*right;
 	int	*down;
 	int	*left;
-	int	status
+	int	status;
 }	t_player;
 
 typedef struct s_img
