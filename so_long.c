@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:11:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:49:04 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,10 @@ void	free_map(t_cl *info)
 void	destroy_image(t_cl *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle.xpm);
-	mlx_destroy_image(info->mlx.ptr, info->player_left.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_up.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_right.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_down.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_left.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->collectible.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->floor.xpm);
@@ -57,8 +57,8 @@ void	destroy_image(t_cl *info)
 
 void	free_memory(t_cl *info)
 {
-	destroy_image(info);
 	free_map(info);
+	destroy_image(info);
 	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
 	free(info->mlx.ptr);
 	free(info);

@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:15:20 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:17:17 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,10 +99,10 @@ typedef struct s_data
 	t_p_pos	p_pos;
 	t_mlx	mlx;
 	t_img	player_idle;
-	t_img	player_left;
 	t_img	player_up;
 	t_img	player_right;
 	t_img	player_down;
+	t_img	player_left;
 	t_img	collectible;
 	t_img	exit;
 	t_img	floor;
