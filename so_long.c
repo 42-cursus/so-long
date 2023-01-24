@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/23 18:24:06 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:05:27 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	print_map(char **map_array)
 
 void display_error(t_cl *info, int error_type)
 {
-	char *error[10];
+	char *error[11];
 
 	// need to check if malloc
 	error[0] = "Malloc failed to allocate a memory space";
@@ -92,6 +92,8 @@ void display_error(t_cl *info, int error_type)
 	error[7] = "Invalid amount of exit, only one required";
 	error[8] = "Invalid amount of collectible, there must be at least one";
 	error[8] = "Every POI is not reachable";
+	error[9] = "Problem when creating the window";
+	error[10] = "Sprite can't be found";
 	// check if map is allocated
 	if (info->map_alloc)
 		free_map(info);
@@ -345,13 +347,27 @@ void	init_mlx(t_cl *info)
 		free(info->mlx.ptr);
 		display_error(info, 9);
 	}
-	info->img.player = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	info->img.exit = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	info->img.collectible = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	info->img.floor = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	info->img.wall = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
-	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->img.player, i * , j * );
+	// mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle, 0, 0);
 	mlx_loop(info->mlx.ptr);
+}
+
+t_img	assign_xpm(t_cl *info, char *filename)
+{
+	t_img sprite;
+
+	sprite.xpm = mlx_xpm_file_to_image(info->mlx.ptr, filename, &sprite.width, &sprite.height);
+	if (!sprite.xpm)
+		display_error(info, 10);
+	return (sprite);
+}
+
+void	init_sprite(t_cl *info)
+{
+	info->player_idle = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->collectible = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->exit = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->floor = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->wall = assign_xpm(info, PLAYER_IDLE_XPM);
 }
 
 int	main(int argc, char **argv)
