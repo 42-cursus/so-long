@@ -321,7 +321,14 @@ void	check_map(t_cl *info, char *arg)
 void	init_mlx(t_cl *info)
 {
 	info->mlx.ptr = mlx_init();
-	info->mlx.win = mlx_new_window(info->mlx.ptr, info->map.columns * IMG_WIDTH, info->map.rows * IMG_HEIGHT, "so_long - croy 42");
+	// info->mlx.win = NULL;
+	info->mlx.win = mlx_new_window(info->mlx.ptr, \
+	info->map.columns * IMG_WIDTH, info->map.rows * IMG_HEIGHT, "so_long croy");
+	if (!info->mlx.win)
+	{
+		free(info->mlx.ptr);
+		display_error(info, 9);
+	}
 	info->img.player = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
 	info->img.exit = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
 	info->img.collectible = mlx_xpm_file_to_image(info->mlx.ptr, PLAYER_IDLE_XPM, &info->img.width, &info->img.height);
