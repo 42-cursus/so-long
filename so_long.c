@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 14:57:07 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 17:58:41 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -405,15 +405,18 @@ void	move_player(t_data *info, int x, int y)
 	//if (info->map.map_array[y][x] == 'C')
 	ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
 	ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
+	ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
 	//ft_printf("collectible = %d\n", info->map.ct_collectible);
 	if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] != '1')
 	{
 		info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
+		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
 		info->p_pos.x += x;
 		info->p_pos.y += y;
-		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
 		info->movement_count += 1;
-		ft_printf("ok to move\n");
+		print_map(info->map.map_array);
+		ft_printf("moves = %d\n", info->movement_count);
+		//ft_printf("ok to move\n");
 	}
 	else
 		ft_printf("c un mur boloss\n");
@@ -470,6 +473,8 @@ int	main(int argc, char **argv)
 	mlx_loop_hook(info->mlx.ptr, render_sprite, info);
 	ft_printf("render sprite passed\n");
 
+	mlx_hook(info->mlx.win, 02, 1L<<0, test, info);
+	//mlx_key_hook(info->mlx.win, test, info);
 	mlx_loop(info->mlx.ptr);
 
 	free_memory(info);
