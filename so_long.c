@@ -42,15 +42,6 @@ void	free_map(t_cl *info)
 	free(info->map.map_array);
 }
 
-void	free_memory(t_cl *info)
-{
-	destroy_image(info);
-	free_map(info);
-	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
-	free(info->mlx.ptr);
-	free(info);
-}
-
 void	destroy_image(t_cl *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle.xpm);
@@ -62,6 +53,15 @@ void	destroy_image(t_cl *info)
 	mlx_destroy_image(info->mlx.ptr, info->exit.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->floor.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
+}
+
+void	free_memory(t_cl *info)
+{
+	destroy_image(info);
+	free_map(info);
+	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
+	free(info->mlx.ptr);
+	free(info);
 }
 
 void	print_map(char **map_array)
