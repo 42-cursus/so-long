@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 14:50:01 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 14:57:07 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -381,11 +381,20 @@ void	render_sprite(t_data *info)
 		while (x < info->map.columns)
 		{
 			if (info->map.map_array[y][x] == 'P')
+			{
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			}
 			else if (info->map.map_array[y][x] == 'C')
+			{
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->collectible.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			}
 			else if (info->map.map_array[y][x] == 'E')
+			{
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->exit.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			}
 			else if (info->map.map_array[y][x] == '0')
 				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 			else if (info->map.map_array[y][x] == '1')
