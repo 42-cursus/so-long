@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 11:00:43 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 11:26:05 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
 # define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
 # define PLAYER_BACK_XPM	"assets/sprites/player-back.xpm"
+# define COLLECTIBLE_XPM	"assets/sprites/collect.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
-# define COLLECTIBLE_XPM	"assets/sprites/collect.xpm"
 # define CAMERA_XPM			"assets/sprites/camera.xpm"
 # define FLOOR_XPM			"assets/sprites/floor.xpm"
 # define WALL_XPM			"assets/sprites/wall.xpm"
@@ -94,23 +94,32 @@ typedef struct s_player
 
 typedef struct s_img
 {
-	t_player	*player;
+	void	*xpm;
+	/* t_player	*player;
 	void	*exit;
 	void	*collectible;
-	void	*wall;
 	void	*floor;
+	void	*wall;
 	int		height;
-	int		width;
+	int		width; */
 }	t_img;
 
-typedef struct s_cl
+typedef struct s_data
 {
 	int		map_alloc;
 	t_map	map;
 	t_map	map_copy;
 	t_p_pos	p_pos;
 	t_mlx	mlx;
-	t_img	img;
+	t_img	player_idle;
+	t_img	player_left;
+	t_img	player_up;
+	t_img	player_right;
+	t_img	player_down;
+	t_img	collectible;
+	t_img	exit;
+	t_img	floor;
+	t_img	wall;
 }	t_cl;
 
 #endif
