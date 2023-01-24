@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 14:24:30 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 14:38:13 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
 # define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
 # define PLAYER_BACK_XPM	"assets/sprites/player-back.xpm"
-# define COLLECTIBLE_XPM	"assets/sprites/collect.xpm"
+# define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
 # define CAMERA_XPM			"assets/sprites/camera.xpm"
