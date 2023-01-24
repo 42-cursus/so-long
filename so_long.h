@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 11:26:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/24 12:06:29 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,26 +82,11 @@ typedef struct s_mlx
 	void	*win;
 }	t_mlx;
 
-typedef struct s_player
-{
-	int	idle;
-	int	*up;
-	int	*right;
-	int	*down;
-	int	*left;
-	int	status;
-}	t_player;
-
 typedef struct s_img
 {
 	void	*xpm;
-	/* t_player	*player;
-	void	*exit;
-	void	*collectible;
-	void	*floor;
-	void	*wall;
 	int		height;
-	int		width; */
+	int		width;
 }	t_img;
 
 typedef struct s_data
