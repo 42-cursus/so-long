@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 17:58:41 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 15:01:42 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,7 +200,11 @@ void	count_poi(t_data *info)
 				info->map.ct_player++;
 			}
 			if (info->map.map_array[i][j] == 'E')
+			{
+				info->e_pos.x = j;
+				info->e_pos.y = i;
 				info->map.ct_exit++;
+			}
 			if (info->map.map_array[i][j] == 'C')
 				info->map.ct_collectible++;
 			j++;
@@ -210,6 +214,7 @@ void	count_poi(t_data *info)
 	// ft_printf("player count = %d\n", info->map.ct_player);
 	// ft_printf("exit count = %d\n", info->map.ct_exit);
 	// ft_printf("collectible count = %d\n", info->map.ct_collectible);
+	ft_printf("exit pos = (%d, %d)\n", info->e_pos.x, info->e_pos.y);
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	check_poi(info);
 }
@@ -400,26 +405,42 @@ int	render_sprite(t_data *info)
 	return (0);
 }
 
+void	end_game(t_data *info)
+{
+	(void) info;
+	ft_printf("you win bro\n");
+	// display the win splash screen
+	// lock movements
+	// press any key to quit
+}
+
 void	move_player(t_data *info, int x, int y)
 {
-	//if (info->map.map_array[y][x] == 'C')
-	ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
-	ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
-	ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
-	//ft_printf("collectible = %d\n", info->map.ct_collectible);
+	//ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
+	//ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
 	if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] != '1')
 	{
-		info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
+		if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] == 'C')
+		{
+			info->map.ct_collectible--;
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = 'D';
+		}
+		else if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y)
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = 'E';
+		else
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
 		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
+
 		info->p_pos.x += x;
 		info->p_pos.y += y;
 		info->movement_count += 1;
+		if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
+			end_game(info);
+
 		print_map(info->map.map_array);
-		ft_printf("moves = %d\n", info->movement_count);
-		//ft_printf("ok to move\n");
+		//ft_printf("moves = %d\n", info->movement_count);
+		//ft_printf("collectible left = %d\n", info->map.ct_collectible);
 	}
-	else
-		ft_printf("c un mur boloss\n");
 	//else animation ?
 }
 
@@ -455,7 +476,6 @@ int	main(int argc, char **argv)
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
 
-
 	count_poi(info);
 	ft_printf("POI passed\n");
 
@@ -482,13 +502,6 @@ int	main(int argc, char **argv)
 }
 
 /*
-	t_game	*info;
-
-	info = malloc(sizeof(t_game));
-	ft_check_command_line_arguments(argc, argv, info);
-	ft_init_map(info, argv[1]);
-	ft_init_vars(info);
-	ft_check_map(info);
 	ft_init_mlx(info);
 	ft_init_sprites(info);
 	ft_render_map(info);
