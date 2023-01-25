@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/25 15:01:42 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 17:14:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -372,6 +372,18 @@ void	init_sprite(t_data *info)
 	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
+	info->counter = assign_xpm(info, COUNTER_XPM);
+}
+
+void	movement_counter(t_data *info)
+{
+	char	*tmp;
+
+	tmp = ft_itoa(info->movement_count);
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->counter.xpm, 0, 8);
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 4, 20, 0xffffff, "MOVES");
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 44, 20, 0xffffff, tmp);
+	free(tmp);
 }
 
 // maybe create extra fn for put image
@@ -402,13 +414,15 @@ int	render_sprite(t_data *info)
 		}
 	y++;
 	}
+	movement_counter(info);
 	return (0);
 }
 
 void	end_game(t_data *info)
 {
-	(void) info;
+	//(void) info;
 	ft_printf("you win bro\n");
+	free_memory(info);
 	// display the win splash screen
 	// lock movements
 	// press any key to quit
@@ -458,7 +472,7 @@ int	test(int keycode, t_data *info)
 		move_player(info, 1, 0);
 
 
-	//ft_printf("keycode = %d\n", keycode);
+	ft_printf("keycode = %d\n", keycode);
 	(void) info;
 	return (0);
 }
@@ -494,6 +508,7 @@ int	main(int argc, char **argv)
 	ft_printf("render sprite passed\n");
 
 	mlx_hook(info->mlx.win, 02, 1L<<0, test, info);
+	//mlx_hook(info->mlx.win, 17, 1L<<0, free_memory(info), info);
 	//mlx_key_hook(info->mlx.win, test, info);
 	mlx_loop(info->mlx.ptr);
 
