@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 14:38:13 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 14:47:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,11 +70,11 @@ typedef struct s_map
 	size_t	ct_collectible;
 }	t_map;
 
-typedef struct s_player_pos
+typedef struct s_pos
 {
 	int	x;
 	int	y;
-}	t_p_pos;
+}	t_pos;
 
 typedef struct s_mlx
 {
@@ -96,7 +96,8 @@ typedef struct s_data
 	int		movement_count;
 	t_map	map;
 	t_map	map_copy;
-	t_p_pos	p_pos;
+	t_pos	p_pos;
+	t_pos	e_pos;
 	t_mlx	mlx;
 	t_img	player_idle;
 	t_img	player_up;
