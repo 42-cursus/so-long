@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/25 14:47:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 17:27:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,9 @@
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
 # define CAMERA_XPM			"assets/sprites/camera.xpm"
-# define FLOOR_XPM			"assets/sprites/floor.xpm"
-# define WALL_XPM			"assets/sprites/wall.xpm"
+# define FLOOR_XPM			"assets/sprites/sussy-floor.xpm"
+# define WALL_XPM			"assets/sprites/sussy-wall4.xpm"
+# define COUNTER_XPM		"assets/sprites/counter.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
@@ -108,6 +109,7 @@ typedef struct s_data
 	t_img	exit;
 	t_img	floor;
 	t_img	wall;
+	t_img	counter;
 }	t_data;
 
 #endif
