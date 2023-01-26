@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:49:04 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 17:14:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 ⠄⠺⠿⠛⠛⠃⠄⠉⠙⠛⠛⠻⠿⠿⠿⠟⠛⠛⠛⠉⠁⠄⠄⣀⣀⣠⣤⣠⣴⣶⣼⣿
 */
 
-void	free_map(t_cl *info)
+void	free_map(t_data *info)
 {
 	ft_printf("\n----- FREE MAP -----\n");
 	size_t	i;
@@ -42,7 +42,7 @@ void	free_map(t_cl *info)
 	free(info->map.map_array);
 }
 
-void	destroy_image(t_cl *info)
+void	destroy_image(t_data *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_up.xpm);
@@ -55,13 +55,14 @@ void	destroy_image(t_cl *info)
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
 }
 
-void	free_memory(t_cl *info)
+void	free_memory(t_data *info)
 {
 	free_map(info);
-	destroy_image(info);
+	//destroy_image(info);
 	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
 	free(info->mlx.ptr);
-	free(info);
+	//free(info);
+	exit (0);
 }
 
 void	print_map(char **map_array)
@@ -77,7 +78,7 @@ void	print_map(char **map_array)
 	}
 }
 
-void display_error(t_cl *info, int error_type)
+void display_error(t_data *info, int error_type)
 {
 	char *error[11];
 
@@ -110,7 +111,7 @@ int	is_wall(t_map map, int x, int y) {
 	return 0;
 }
 
-void	backtrack(t_cl *info, int x, int y)
+void	backtrack(t_data *info, int x, int y)
 {
 	// ft_printf("\n----- BACKTRACK %s-----\n", code);
 
@@ -131,7 +132,7 @@ void	backtrack(t_cl *info, int x, int y)
 	// print_map(info->map_copy.map_array);
 }
 
-void	copy_map(t_cl *info)
+void	copy_map(t_data *info)
 {
 	size_t	i;
 
@@ -164,7 +165,7 @@ void	copy_map(t_cl *info)
 		display_error(info, 8); //error message for not reachable exits or collectibles
 }
 
-void	check_poi(t_cl *info)
+void	check_poi(t_data *info)
 {
 	ft_printf("\n----- CHECK POI -----\n");
 	if (info->map.ct_player != 1)
@@ -177,7 +178,7 @@ void	check_poi(t_cl *info)
 	// ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 }
 
-void	count_poi(t_cl *info)
+void	count_poi(t_data *info)
 {
 	ft_printf("\n----- COUNT POI -----\n");
 	int	i;
@@ -199,7 +200,11 @@ void	count_poi(t_cl *info)
 				info->map.ct_player++;
 			}
 			if (info->map.map_array[i][j] == 'E')
+			{
+				info->e_pos.x = j;
+				info->e_pos.y = i;
 				info->map.ct_exit++;
+			}
 			if (info->map.map_array[i][j] == 'C')
 				info->map.ct_collectible++;
 			j++;
@@ -209,11 +214,12 @@ void	count_poi(t_cl *info)
 	// ft_printf("player count = %d\n", info->map.ct_player);
 	// ft_printf("exit count = %d\n", info->map.ct_exit);
 	// ft_printf("collectible count = %d\n", info->map.ct_collectible);
+	ft_printf("exit pos = (%d, %d)\n", info->e_pos.x, info->e_pos.y);
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	check_poi(info);
 }
 
-void	check_empty_line(t_cl *info, int rows)
+void	check_empty_line(t_data *info, int rows)
 {
 	int	i;
 
@@ -234,7 +240,7 @@ void	check_empty_line(t_cl *info, int rows)
 	}
 }
 
-void	init_map(t_cl *info, char *arg, int rows)
+void	init_map(t_data *info, char *arg, int rows)
 {
 	int		i;
 	int		fd;
@@ -278,7 +284,7 @@ void	init_map(t_cl *info, char *arg, int rows)
  * @param info structure containing info about the program
  * @param arg path of the map passed when executing the program
  */
-void	check_map_exist(t_cl *info, char *arg)
+void	check_map_exist(t_data *info, char *arg)
 {
 	int		fd;
 	size_t	rows;
@@ -318,7 +324,7 @@ void	check_map_exist(t_cl *info, char *arg)
  * @param info structure containing info about the program
  * @param arg path of the map passed when executing the program
  */
-void	check_map(t_cl *info, char *arg)
+void	check_map(t_data *info, char *arg)
 {
 	int		len;
 	char	*map_file;
@@ -336,7 +342,7 @@ void	check_map(t_cl *info, char *arg)
 	check_map_exist(info, arg);
 }
 
-void	init_mlx(t_cl *info)
+void	init_mlx(t_data *info)
 {
 	info->mlx.ptr = mlx_init();
 	// info->mlx.win = NULL;
@@ -349,7 +355,7 @@ void	init_mlx(t_cl *info)
 	}
 }
 
-t_img	assign_xpm(t_cl *info, char *filename)
+t_img	assign_xpm(t_data *info, char *filename)
 {
 	t_img sprite;
 
@@ -359,20 +365,123 @@ t_img	assign_xpm(t_cl *info, char *filename)
 	return (sprite);
 }
 
-void	init_sprite(t_cl *info)
+void	init_sprite(t_data *info)
 {
 	info->player_idle = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->collectible = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->exit = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->floor = assign_xpm(info, PLAYER_IDLE_XPM);
-	info->wall = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->collectible = assign_xpm(info, COLLECTIBLE_XPM);
+	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
+	info->floor = assign_xpm(info, FLOOR_XPM);
+	info->wall = assign_xpm(info, WALL_XPM);
+	info->counter = assign_xpm(info, COUNTER_XPM);
+}
+
+void	movement_counter(t_data *info)
+{
+	char	*tmp;
+
+	tmp = ft_itoa(info->movement_count);
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->counter.xpm, 0, 8);
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 4, 20, 0xffffff, "MOVES");
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 44, 20, 0xffffff, tmp);
+	free(tmp);
+}
+
+// maybe create extra fn for put image
+int	render_sprite(t_data *info)
+{
+	size_t	x;
+	size_t	y;
+
+	y = 0;
+	// put animation(s) fn here
+	while (y < info->map.rows)
+	{
+		x = 0;
+		while (x < info->map.columns)
+		{
+			mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			if (info->map.map_array[y][x] == 'P')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == 'C')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->collectible.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == 'E')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->exit.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			else if (info->map.map_array[y][x] == '1')
+				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->wall.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			//else if (info->map.map_array[y][x] == '0')
+			//	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			x++;
+		}
+	y++;
+	}
+	movement_counter(info);
+	return (0);
+}
+
+void	end_game(t_data *info)
+{
+	//(void) info;
+	ft_printf("you win bro\n");
+	free_memory(info);
+	// display the win splash screen
+	// lock movements
+	// press any key to quit
+}
+
+void	move_player(t_data *info, int x, int y)
+{
+	//ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
+	//ft_printf("prochain = %c\n", info->map.map_array[info->p_pos.y + y][info->p_pos.x + x]);
+	if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] != '1')
+	{
+		if (info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] == 'C')
+		{
+			info->map.ct_collectible--;
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = 'D';
+		}
+		else if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y)
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = 'E';
+		else
+			info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
+		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
+
+		info->p_pos.x += x;
+		info->p_pos.y += y;
+		info->movement_count += 1;
+		if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
+			end_game(info);
+
+		print_map(info->map.map_array);
+		//ft_printf("moves = %d\n", info->movement_count);
+		//ft_printf("collectible left = %d\n", info->map.ct_collectible);
+	}
+	//else animation ?
+}
+
+int	test(int keycode, t_data *info)
+{
+	if (keycode == KEY_Q || keycode == KEY_ESC)
+		free_memory(info);
+	else if (keycode == KEY_W)
+		move_player(info, 0, -1);
+	else if (keycode == KEY_S)
+		move_player(info, 0, 1);
+	else if (keycode == KEY_A)
+		move_player(info, -1, 0);
+	else if (keycode == KEY_D)
+		move_player(info, 1, 0);
+
+
+	ft_printf("keycode = %d\n", keycode);
+	(void) info;
+	return (0);
 }
 
 int	main(int argc, char **argv)
 {
-	t_cl	*info;
+	t_data	*info;
 
-	info = malloc(sizeof(t_cl)); // pour malloc la structure
+	info = malloc(sizeof(t_data)); // pour malloc la structure
 	if (!info)
 		display_error(info, 0);
 	if (argc != 2)
@@ -380,7 +489,6 @@ int	main(int argc, char **argv)
 
 	check_map(info, argv[1]);
 	ft_printf("check_map passed\n");
-
 
 	count_poi(info);
 	ft_printf("POI passed\n");
@@ -395,8 +503,13 @@ int	main(int argc, char **argv)
 	init_sprite(info);
 	ft_printf("init sprite passed\n");
 
-	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, 0, 0);
+	//render_sprite(info);
+	mlx_loop_hook(info->mlx.ptr, render_sprite, info);
+	ft_printf("render sprite passed\n");
 
+	mlx_hook(info->mlx.win, 02, 1L<<0, test, info);
+	//mlx_hook(info->mlx.win, 17, 1L<<0, free_memory(info), info);
+	//mlx_key_hook(info->mlx.win, test, info);
 	mlx_loop(info->mlx.ptr);
 
 	free_memory(info);
@@ -404,13 +517,6 @@ int	main(int argc, char **argv)
 }
 
 /*
-	t_game	*info;
-
-	info = malloc(sizeof(t_game));
-	ft_check_command_line_arguments(argc, argv, info);
-	ft_init_map(info, argv[1]);
-	ft_init_vars(info);
-	ft_check_map(info);
 	ft_init_mlx(info);
 	ft_init_sprites(info);
 	ft_render_map(info);

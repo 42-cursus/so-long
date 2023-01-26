@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/24 12:17:17 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/25 17:27:14 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,13 @@
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
 # define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
 # define PLAYER_BACK_XPM	"assets/sprites/player-back.xpm"
-# define COLLECTIBLE_XPM	"assets/sprites/collect.xpm"
+# define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
 # define CAMERA_XPM			"assets/sprites/camera.xpm"
-# define FLOOR_XPM			"assets/sprites/floor.xpm"
-# define WALL_XPM			"assets/sprites/wall.xpm"
+# define FLOOR_XPM			"assets/sprites/sussy-floor.xpm"
+# define WALL_XPM			"assets/sprites/sussy-wall4.xpm"
+# define COUNTER_XPM		"assets/sprites/counter.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
@@ -70,11 +71,11 @@ typedef struct s_map
 	size_t	ct_collectible;
 }	t_map;
 
-typedef struct s_player_pos
+typedef struct s_pos
 {
 	int	x;
 	int	y;
-}	t_p_pos;
+}	t_pos;
 
 typedef struct s_mlx
 {
@@ -96,7 +97,8 @@ typedef struct s_data
 	int		movement_count;
 	t_map	map;
 	t_map	map_copy;
-	t_p_pos	p_pos;
+	t_pos	p_pos;
+	t_pos	e_pos;
 	t_mlx	mlx;
 	t_img	player_idle;
 	t_img	player_up;
@@ -107,6 +109,7 @@ typedef struct s_data
 	t_img	exit;
 	t_img	floor;
 	t_img	wall;
-}	t_cl;
+	t_img	counter;
+}	t_data;
 
 #endif
