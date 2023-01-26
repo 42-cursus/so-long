@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/25 17:27:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 14:44:17 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,8 @@
 # define IMG_WIDTH			32
 
 # define PLAYER_IDLE_XPM	"assets/sprites/player-idle.xpm"
-# define PLAYER_FRONT_XPM	"assets/sprites/player-front.xpm"
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
-# define PLAYER_RIGHT_XPM	"assets/sprites/player-right.xpm"
-# define PLAYER_BACK_XPM	"assets/sprites/player-back.xpm"
+# define PLAYER_RIGHT_XPM	"assets/sprites/player-r-wall-1.xpm"
 # define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
