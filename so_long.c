@@ -219,6 +219,44 @@ void	count_poi(t_data *info)
 	check_poi(info);
 }
 
+void	count_poi(t_data *info)
+{
+    int i;
+    int j;
+
+    info->map.ct_player = 0;
+    info->map.ct_exit = 0;
+    info->map.ct_collectible = 0;
+    i = 0;
+    while (info->map.map_array[i])
+    {
+        j = 0;
+        while (info->map.map_array[i][j])
+        {
+            if (info->map.map_array[i][j] == 'P')
+            {
+                info->p_pos.x = j;
+                info->p_pos.y = i;
+                info->map.ct_player++;
+            }
+            if (info->map.map_array[i][j] == 'E')
+            {
+                info->e_pos.x = j;
+                info->e_pos.y = i;
+                info->map.ct_exit++;
+            }
+            if (info->map.map_array[i][j] == 'C')
+                info->map.ct_collectible++;
+            j++;
+        }
+        i++;
+    }
+    ft_printf("exit pos = (%d, %d)\n", info->e_pos.x, info->e_pos.y);
+    ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
+    check_poi(info);
+}
+
+
 void	check_empty_line(t_data *info, int rows)
 {
 	int	i;
