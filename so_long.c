@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/25 17:14:26 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 13:45:51 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,14 +168,33 @@ void	copy_map(t_data *info)
 void	check_poi(t_data *info)
 {
 	ft_printf("\n----- CHECK POI -----\n");
+	ft_printf("Counts: P=%d, E=%d, C=%d\n", info->map.ct_player, info->map.ct_exit, info->map.ct_collectible);
 	if (info->map.ct_player != 1)
 		display_error(info, 6);
 	if (info->map.ct_exit != 1)
 		display_error(info, 7);
 	if (info->map.ct_collectible < 1)
 		display_error(info, 8);
-	ft_printf("Counts: P=%d, E=%d, C=%d\n", info->map.ct_player, info->map.ct_exit, info->map.ct_collectible);
 	// ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
+}
+
+void	get_poi_pos(t_data *info, int i, int j)
+{
+
+	if (info->map.map_array[i][j] == 'P')
+	{
+		info->p_pos.x = j;
+		info->p_pos.y = i;
+		info->map.ct_player++;
+	}
+	if (info->map.map_array[i][j] == 'E')
+	{
+		info->e_pos.x = j;
+		info->e_pos.y = i;
+		info->map.ct_exit++;
+	}
+	if (info->map.map_array[i][j] == 'C')
+		info->map.ct_collectible++;
 }
 
 void	count_poi(t_data *info)
@@ -192,23 +211,7 @@ void	count_poi(t_data *info)
 	{
 		j = 0;
 		while (info->map.map_array[i][j])
-		{
-			if (info->map.map_array[i][j] == 'P')
-			{
-				info->p_pos.x = j;
-				info->p_pos.y = i;
-				info->map.ct_player++;
-			}
-			if (info->map.map_array[i][j] == 'E')
-			{
-				info->e_pos.x = j;
-				info->e_pos.y = i;
-				info->map.ct_exit++;
-			}
-			if (info->map.map_array[i][j] == 'C')
-				info->map.ct_collectible++;
-			j++;
-		}
+			get_poi_pos(info, i , j++);
 		i++;
 	}
 	// ft_printf("player count = %d\n", info->map.ct_player);
@@ -218,44 +221,6 @@ void	count_poi(t_data *info)
 	ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
 	check_poi(info);
 }
-
-void	count_poi(t_data *info)
-{
-    int i;
-    int j;
-
-    info->map.ct_player = 0;
-    info->map.ct_exit = 0;
-    info->map.ct_collectible = 0;
-    i = 0;
-    while (info->map.map_array[i])
-    {
-        j = 0;
-        while (info->map.map_array[i][j])
-        {
-            if (info->map.map_array[i][j] == 'P')
-            {
-                info->p_pos.x = j;
-                info->p_pos.y = i;
-                info->map.ct_player++;
-            }
-            if (info->map.map_array[i][j] == 'E')
-            {
-                info->e_pos.x = j;
-                info->e_pos.y = i;
-                info->map.ct_exit++;
-            }
-            if (info->map.map_array[i][j] == 'C')
-                info->map.ct_collectible++;
-            j++;
-        }
-        i++;
-    }
-    ft_printf("exit pos = (%d, %d)\n", info->e_pos.x, info->e_pos.y);
-    ft_printf("player pos = (%d, %d)\n", info->p_pos.x, info->p_pos.y);
-    check_poi(info);
-}
-
 
 void	check_empty_line(t_data *info, int rows)
 {
@@ -515,6 +480,8 @@ int	test(int keycode, t_data *info)
 	return (0);
 }
 
+
+
 int	main(int argc, char **argv)
 {
 	t_data	*info;
@@ -562,8 +529,6 @@ int	main(int argc, char **argv)
 */
 
 /*
-	ft_init_mlx(info);
-	ft_init_sprites(info);
 	ft_render_map(info);
 	mlx_hook(info->win_ptr, KeyPress, KeyPressMask, ft_handle_input, info);
 	mlx_hook(info->win_ptr, \
