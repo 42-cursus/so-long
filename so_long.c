@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 14:54:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 17:50:15 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	destroy_image(t_data *info)
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
 }
 
-void	free_memory(t_data *info)
+int	free_memory(t_data *info)
 {
 	free_map(info);
 	//destroy_image(info);
@@ -63,6 +63,7 @@ void	free_memory(t_data *info)
 	free(info->mlx.ptr);
 	//free(info);
 	exit (0);
+	return (0);
 }
 
 void	print_map(char **map_array)
@@ -370,7 +371,9 @@ t_img	assign_xpm(t_data *info, char *filename)
 
 void	init_sprite(t_data *info)
 {
+	info->game_status = IN_PROGRESS;
 	info->player_idle = assign_xpm(info, PLAYER_IDLE_XPM);
+	info->player_right = assign_xpm(info, PLAYER_RIGHT_XPM);
 	info->collectible = assign_xpm(info, COLLECTIBLE_XPM);
 	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
 	info->floor = assign_xpm(info, FLOOR_XPM);
@@ -401,14 +404,33 @@ void	print_img(t_data *info, void *xpm, int x, int y)
 	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
 }
 
+//void	update_map(t_data *info, int x, int y)
+//{
+//	//if (info->map.map_array[y][x] == '1')
+//	//	print_img(info, info->wall.xpm, x, y);
+//	//else
+//	//{
+//	if info->
+//		print_img(info, info->floor.xpm, x, y);
+//		// maybe replace this with the animation function
+//		if (info->map.map_array[y][x] == 'P')
+//			print_img(info, info->player_idle.xpm, x, y);
+//		else if (info->map.map_array[y][x] == 'C')
+//			print_img(info, info->collectible.xpm, x, y);
+//		else if (info->map.map_array[y][x] == 'E')
+//			print_img(info, info->exit.xpm, x, y);
+//	//}
+//}
+
 // maybe create extra fn for put image
-int	render_sprite(t_data *info)
+int	render_map(t_data *info)
 {
 	size_t	x;
 	size_t	y;
 
 	y = 0;
 	// put animation(s) fn here
+	//player_animation(info, )
 	while (y < info->map.rows)
 	{
 		x = 0;
@@ -418,6 +440,7 @@ int	render_sprite(t_data *info)
 				print_img(info, info->wall.xpm, x, y);
 			else {
 				print_img(info, info->floor.xpm, x, y);
+				// maybe replace this with the animation function
 				if (info->map.map_array[y][x] == 'P')
 					print_img(info, info->player_idle.xpm, x, y);
 				else if (info->map.map_array[y][x] == 'C')
@@ -429,12 +452,33 @@ int	render_sprite(t_data *info)
 		}
 	y++;
 	}
-	if (info->game_status == WON)
-		print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
 	movement_counter(info);
 	return (0);
 }
 
+// maybe put half image animation
+void	player_animation(t_data *info, int x, int y)
+{
+	if (x == 1)
+		print_img(info, info->player_right.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	if (x == -1)
+		print_img(info, info->player_idle.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	if (y == 1)
+		print_img(info, info->player_idle.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	if (y == -1)
+		print_img(info, info->player_idle.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	//else
+	//	print_img(info, info->player_idle.xpm, info->p_pos.x, info->p_pos.y);
+	print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
+	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'E')
+		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
+	if (info->game_status == WON)
+		print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
+
+		// need to wait a lil sec here
+		//print_img(info, info->player_idle.xpm, info->p_pos.x, info->p_pos.y);
+
+}
 void	move_player(t_data *info, int x, int y)
 {
 	//ft_printf("ici = %c\t", info->map.map_array[info->p_pos.y][info->p_pos.x]);
@@ -452,12 +496,16 @@ void	move_player(t_data *info, int x, int y)
 			info->map.map_array[info->p_pos.y][info->p_pos.x] = '0';
 		info->map.map_array[info->p_pos.y + y][info->p_pos.x + x] = 'P';
 
+		player_animation(info, x, y);
 		info->p_pos.x += x;
 		info->p_pos.y += y;
 		info->movement_count += 1;
+		movement_counter(info);
 		if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
-			end_game(info);
-
+		{
+			print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
+			info->game_status = WON;
+		}
 		print_map(info->map.map_array);
 		//ft_printf("moves = %d\n", info->movement_count);
 		//ft_printf("collectible left = %d\n", info->map.ct_collectible);
@@ -467,10 +515,10 @@ void	move_player(t_data *info, int x, int y)
 
 int	test(int keycode, t_data *info)
 {
+	if (info->game_status == WON)
+		free_memory(info);
 	if (keycode == KEY_Q || keycode == KEY_ESC)
 		free_memory(info);
-	if (info->game_status == WON)
-		return (0);
 	else if (keycode == KEY_W)
 		move_player(info, 0, -1);
 	else if (keycode == KEY_S)
@@ -514,12 +562,12 @@ int	main(int argc, char **argv)
 	init_sprite(info);
 	ft_printf("init sprite passed\n");
 
-	//render_sprite(info);
-	mlx_loop_hook(info->mlx.ptr, render_sprite, info);
+	render_map(info);
+	//mlx_loop_hook(info->mlx.ptr, render_map, info);
 	ft_printf("render sprite passed\n");
 
 	mlx_hook(info->mlx.win, 02, 1L<<0, test, info);
-	//mlx_hook(info->mlx.win, 17, 1L<<0, free_memory(info), info);
+	mlx_hook(info->mlx.win, 17, 1L<<0, free_memory, info);
 	//mlx_key_hook(info->mlx.win, test, info);
 	mlx_loop(info->mlx.ptr);
 
