@@ -48,12 +48,17 @@
 # define FLOOR_XPM			"assets/sprites/sussy-floor.xpm"
 # define WALL_XPM			"assets/sprites/sussy-wall4.xpm"
 # define COUNTER_XPM		"assets/sprites/counter.xpm"
+# define WIN_BANNER_S_XPM	"assets/sprites/win-xs.xpm"
+# define WIN_BANNER_M_XPM	"assets/sprites/win-medium.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
 # define COLLECT			'C'
 # define FLOOR				'0'
 # define WALL				'1'
+
+# define IN_PROGRESS		0
+# define WON				1
 
 # define RED_BG	"\033[1;41m"
 # define RED_FG	"\033[1;31m"
@@ -108,6 +113,7 @@ typedef struct s_data
 	t_img	floor;
 	t_img	wall;
 	t_img	counter;
+	t_img	win_banner;
 }	t_data;
 
 #endif
