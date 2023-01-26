@@ -554,6 +554,13 @@ int	main(int argc, char **argv)
 	return (0);
 }
 
+/* TODO
+- Loading bar for collectibles
+- Animation when walking
+- Animation for collectibles
+- Animation
+*/
+
 /*
 	ft_init_mlx(info);
 	ft_init_sprites(info);
