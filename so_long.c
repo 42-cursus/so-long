@@ -376,6 +376,13 @@ void	init_sprite(t_data *info)
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
 	info->counter = assign_xpm(info, COUNTER_XPM);
+	info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
+	//if (info->map.columns < 8 && info->map.rows < 6)
+		//info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
+	//else
+	//	info->win_banner = assign_xpm(info, WIN_BANNER_M_XPM);
+
+
 }
 
 void	movement_counter(t_data *info)
@@ -422,18 +429,10 @@ int	render_sprite(t_data *info)
 		}
 	y++;
 	}
+	if (info->game_status == WON)
+		print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
 	movement_counter(info);
 	return (0);
-}
-
-void	end_game(t_data *info)
-{
-	//(void) info;
-	ft_printf("you win bro\n");
-	free_memory(info);
-	// display the win splash screen
-	// lock movements
-	// press any key to quit
 }
 
 void	move_player(t_data *info, int x, int y)
@@ -470,6 +469,8 @@ int	test(int keycode, t_data *info)
 {
 	if (keycode == KEY_Q || keycode == KEY_ESC)
 		free_memory(info);
+	if (info->game_status == WON)
+		return (0);
 	else if (keycode == KEY_W)
 		move_player(info, 0, -1);
 	else if (keycode == KEY_S)
