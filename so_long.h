@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 17:52:11 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 19:06:40 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,12 @@
 # define IMG_HEIGHT			32
 # define IMG_WIDTH			32
 
-# define PLAYER_IDLE_XPM	"assets/sprites/player-idle.xpm"
-# define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
-# define PLAYER_RIGHT_XPM	"assets/sprites/player-r-walk-1.xpm"
+# define PLAYER_IDLE_L_XPM	"assets/sprites/player-idle-l.xpm"
+# define PLAYER_IDLE_R_XPM	"assets/sprites/player-idle-r.xpm"
+# define PLAYER_LEFT1_XPM	"assets/sprites/player-walk-l1.xpm"
+# define PLAYER_LEFT2_XPM	"assets/sprites/player-walk-l2.xpm"
+# define PLAYER_RIGHT1_XPM	"assets/sprites/player-walk-r1.xpm"
+# define PLAYER_RIGHT2_XPM	"assets/sprites/player-walk-r2.xpm"
 # define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
@@ -60,6 +63,9 @@
 # define IN_PROGRESS		0
 # define WON				1
 
+# define LEFT				0
+# define RIGHT				1
+
 # define RED_BG	"\033[1;41m"
 # define RED_FG	"\033[1;31m"
 # define RESET	"\033[0m"
@@ -78,6 +84,7 @@ typedef struct s_pos
 {
 	int	x;
 	int	y;
+	int	status;
 }	t_pos;
 
 typedef struct s_mlx
@@ -98,14 +105,18 @@ typedef struct s_data
 	int		map_alloc;
 	int		player_direction;
 	int		movement_count;
+	int		frame;
 	t_map	map;
 	t_map	map_copy;
 	t_pos	p_pos;
 	t_pos	e_pos;
 	t_mlx	mlx;
-	t_img	player_idle;
-	t_img	player_right;
-	t_img	player_left;
+	t_img	player_idle_l;
+	t_img	player_idle_r;
+	t_img	player_left1;
+	t_img	player_left2;
+	t_img	player_right1;
+	t_img	player_right2;
 	t_img	collectible;
 	t_img	exit;
 	t_img	floor;
