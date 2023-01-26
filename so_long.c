@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 19:23:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 20:42:43 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,21 +45,26 @@ void	free_map(t_data *info)
 void	destroy_image(t_data *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle_r.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_idle_l.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_right1.xpm);
-	//mlx_destroy_image(info->mlx.ptr, info->player_left.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_right2.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_left1.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_left2.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->collectible.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->floor.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->counter.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->win_banner.xpm);
 }
 
 int	free_memory(t_data *info)
 {
 	free_map(info);
-	//destroy_image(info);
+	destroy_image(info);
 	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
 	free(info->mlx.ptr);
-	//free(info);
+	free(info);
 	exit (0);
 	return (0);
 }
