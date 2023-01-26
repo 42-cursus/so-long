@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 14:44:17 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 17:52:11 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@
 
 # define PLAYER_IDLE_XPM	"assets/sprites/player-idle.xpm"
 # define PLAYER_LEFT_XPM	"assets/sprites/player-left.xpm"
-# define PLAYER_RIGHT_XPM	"assets/sprites/player-r-wall-1.xpm"
+# define PLAYER_RIGHT_XPM	"assets/sprites/player-r-walk-1.xpm"
 # define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
@@ -104,9 +104,7 @@ typedef struct s_data
 	t_pos	e_pos;
 	t_mlx	mlx;
 	t_img	player_idle;
-	t_img	player_up;
 	t_img	player_right;
-	t_img	player_down;
 	t_img	player_left;
 	t_img	collectible;
 	t_img	exit;
@@ -114,6 +112,7 @@ typedef struct s_data
 	t_img	wall;
 	t_img	counter;
 	t_img	win_banner;
+	char	game_status;
 }	t_data;
 
 #endif
