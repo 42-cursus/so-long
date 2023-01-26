@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 13:45:51 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 14:54:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -389,6 +389,11 @@ void	movement_counter(t_data *info)
 	free(tmp);
 }
 
+void	print_img(t_data *info, void *xpm, int x, int y)
+{
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+}
+
 // maybe create extra fn for put image
 int	render_sprite(t_data *info)
 {
@@ -402,17 +407,17 @@ int	render_sprite(t_data *info)
 		x = 0;
 		while (x < info->map.columns)
 		{
-			mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			if (info->map.map_array[y][x] == 'P')
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->player_idle.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			else if (info->map.map_array[y][x] == 'C')
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->collectible.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			else if (info->map.map_array[y][x] == 'E')
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->exit.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			else if (info->map.map_array[y][x] == '1')
-				mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->wall.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
-			//else if (info->map.map_array[y][x] == '0')
-			//	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->floor.xpm, x * IMG_WIDTH, y * IMG_HEIGHT);
+			if (info->map.map_array[y][x] == '1')
+				print_img(info, info->wall.xpm, x, y);
+			else {
+				print_img(info, info->floor.xpm, x, y);
+				if (info->map.map_array[y][x] == 'P')
+					print_img(info, info->player_idle.xpm, x, y);
+				else if (info->map.map_array[y][x] == 'C')
+					print_img(info, info->collectible.xpm, x, y);
+				else if (info->map.map_array[y][x] == 'E')
+					print_img(info, info->exit.xpm, x, y);
+			}
 			x++;
 		}
 	y++;
