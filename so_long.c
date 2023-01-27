@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 14:04:07 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 14:10:26 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,10 @@ void	destroy_image(t_data *info)
 	mlx_destroy_image(info->mlx.ptr, info->player_left1.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_left2.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->collectible.xpm);
-	mlx_destroy_image(info->mlx.ptr, info->exit.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->exit_closed.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->exit_opening1.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->exit_opening2.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->exit_opened.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->floor.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->counter.xpm);
@@ -393,7 +396,10 @@ void	init_vars(t_data *info)
 	info->player_left2 = assign_xpm(info, PLAYER_LEFT2_XPM);
 	info->collectible = assign_xpm(info, COLLECTIBLE1_XPM); // maybe not
 	info->dead = assign_xpm(info, DEAD_XPM);
-	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
+	info->exit_closed = assign_xpm(info, EXIT_CLOSED_XPM);
+	info->exit_opening1 = assign_xpm(info, EXIT_OPENING1_XPM);
+	info->exit_opening2 = assign_xpm(info, EXIT_OPENING2_XPM);
+	info->exit_opened = assign_xpm(info, EXIT_OPENED_XPM);
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
 	info->counter = assign_xpm(info, COUNTER_XPM);

@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 13:59:22 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 14:09:58 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,10 @@ typedef struct s_data
 	t_img	player_right2;
 	t_img	collectible;
 	t_img	dead;
-	t_img	exit;
+	t_img	exit_closed;
+	t_img	exit_opening1;
+	t_img	exit_opening2;
+	t_img	exit_opened;
 	t_img	floor;
 	t_img	wall;
 	t_img	counter;
