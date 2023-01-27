@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 19:23:14 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 03:28:19 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,21 +45,26 @@ void	free_map(t_data *info)
 void	destroy_image(t_data *info)
 {
 	mlx_destroy_image(info->mlx.ptr, info->player_idle_r.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_idle_l.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_right1.xpm);
-	//mlx_destroy_image(info->mlx.ptr, info->player_left.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_right2.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_left1.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->player_left2.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->collectible.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->floor.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->wall.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->counter.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->win_banner.xpm);
 }
 
 int	free_memory(t_data *info)
 {
 	free_map(info);
-	//destroy_image(info);
+	destroy_image(info);
 	mlx_destroy_window(info->mlx.ptr, info->mlx.win);
 	free(info->mlx.ptr);
-	//free(info);
+	free(info);
 	exit (0);
 	return (0);
 }
@@ -367,11 +372,22 @@ t_img	assign_xpm(t_data *info, char *filename)
 	return (sprite);
 }
 
-void	init_sprite(t_data *info)
+void	init_sprite_banner(t_data *info)
+{
+	if (info->map.columns <= 5 && info->map.rows < 6)
+		info->win_banner = assign_xpm(info, WIN_BANNER_S1_XPM);
+	else
+		info->win_banner = assign_xpm(info, WIN_BANNER_M1_XPM);
+
+}
+
+
+void	init_vars(t_data *info)
 {
 	info->game_status = IN_PROGRESS;
 	info->p_pos.status = 1;
 	info->player_direction = RIGHT;
+
 	info->player_idle_l = assign_xpm(info, PLAYER_IDLE_L_XPM);
 	info->player_idle_r = assign_xpm(info, PLAYER_IDLE_R_XPM);
 	info->player_right1 = assign_xpm(info, PLAYER_RIGHT1_XPM);
@@ -379,27 +395,28 @@ void	init_sprite(t_data *info)
 	info->player_left1 = assign_xpm(info, PLAYER_LEFT1_XPM);
 	info->player_left2 = assign_xpm(info, PLAYER_LEFT2_XPM);
 	info->collectible = assign_xpm(info, COLLECTIBLE_XPM);
+	info->dead = assign_xpm(info, DEAD_XPM);
 	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
 	info->counter = assign_xpm(info, COUNTER_XPM);
-	info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
-	//if (info->map.columns < 8 && info->map.rows < 6)
-		//info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
-	//else
-	//	info->win_banner = assign_xpm(info, WIN_BANNER_M_XPM);
+	init_sprite_banner(info);
+}
+
+void	init_sprite(t_data *info)
+{
+	init_vars(info);
 
 
 }
-
 void	movement_counter(t_data *info)
 {
 	char	*tmp;
 
 	tmp = ft_itoa(info->movement_count);
-	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->counter.xpm, 0, 8);
-	mlx_string_put(info->mlx.ptr, info->mlx.win, 4, 20, 0xffffff, "MOVES");
-	mlx_string_put(info->mlx.ptr, info->mlx.win, 44, 20, 0xffffff, tmp);
+	mlx_put_image_to_window(info->mlx.ptr, info->mlx.win, info->counter.xpm, 0, IMG_HEIGHT / 4);
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 24, 36, 0x23401c, "MOVES");
+	mlx_string_put(info->mlx.ptr, info->mlx.win, 64, 36, 0xdffcbb, tmp);
 	free(tmp);
 }
 
@@ -459,32 +476,21 @@ int	update_collectible(t_data *info)
 	return (0);
 }
 
-//int	update_collectible(t_data *info)
-//{
-//	info->frame++;
-//	ft_printf("frame = %d\n", info->frame);
-//	if (info->frame == 50)
-//		print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
-//	if (info->frame <= 60)
-//		info->frame = 0;
-//	return (0);
-//}
-
 void	player_animation(t_data *info, int x, int y)
 {
-	int	dir;
+	// int	dir;
 
-	dir = -1;
-	if (y == 1 || y == -1)
-	{
-		if (info->player_direction == LEFT)
-			dir = LEFT;
-			//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
-		else
-			dir = RIGHT;
-			//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
-	}
-	if (x == 1 || dir == RIGHT)
+	// dir = -1;
+	// if (y == 1 || y == -1)
+	// {
+	// 	if (info->player_direction == LEFT)
+	// 		dir = LEFT;
+	// 		//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	// 	else
+	// 		dir = RIGHT;
+	// 		//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
+	// }
+	if (x == 1 || info->player_direction == RIGHT)
 	{
 		if (info->p_pos.status == 1)
 			print_img(info, info->player_right1.xpm, info->p_pos.x + x, info->p_pos.y + y);
@@ -492,7 +498,7 @@ void	player_animation(t_data *info, int x, int y)
 			print_img(info, info->player_right2.xpm, info->p_pos.x + x, info->p_pos.y + y);
 		info->player_direction = RIGHT;
 	}
-	if (x == -1 || dir == LEFT)
+	if (x == -1 || info->player_direction == LEFT)
 	{
 		if (info->p_pos.status == 1)
 			print_img(info, info->player_left1.xpm, info->p_pos.x + x, info->p_pos.y + y);
@@ -505,6 +511,8 @@ void	player_animation(t_data *info, int x, int y)
 	print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'E')
 		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
+	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
+		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->game_status == WON)
 		print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
 
@@ -545,6 +553,7 @@ void	move_player(t_data *info, int x, int y)
 		{
 			print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
 			info->game_status = WON;
+			ft_printf("STATUS WON\n");
 		}
 		print_map(info->map.map_array);
 		//ft_printf("moves = %d\n", info->movement_count);
@@ -619,9 +628,10 @@ int	main(int argc, char **argv)
 
 /* TODO
 - Loading bar for collectibles
-- Animation when walking
 - Animation for collectibles
-- Animation
+- Animation for vent
+- Animation for victory
+- Check for dead, do not replace
 */
 
 /*
