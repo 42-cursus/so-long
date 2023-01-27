@@ -406,11 +406,14 @@ void	init_vars(t_data *info)
 	init_sprite_banner(info);
 }
 
-void	init_sprite(t_data *info)
+void	init_vars(t_data *info)
 {
-	init_vars(info);
+	info->game_status = IN_PROGRESS;
+	info->p_pos.status = 1;
+	info->player_direction = RIGHT;
 
-
+	init_sprite(info);
+	init_win_banner(info);
 }
 
 void	movement_counter(t_data *info)
@@ -608,7 +611,7 @@ int	main(int argc, char **argv)
 	init_mlx(info);
 	ft_printf("mlx init passed\n");
 
-	init_sprite(info);
+	init_vars(info);
 	ft_printf("init sprite passed\n");
 
 	render_map(info);
