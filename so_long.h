@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 14:09:58 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 15:09:52 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,10 @@
 
 # define IN_PROGRESS		0
 # define WON				1
+# define COLLECTED			2
+# define OPENING1			3
+# define OPENING2			4
+# define OPENED				5
 
 # define LEFT				0
 # define RIGHT				1

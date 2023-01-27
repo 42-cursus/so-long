@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 14:11:56 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 15:19:19 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -463,11 +463,19 @@ int	render_map(t_data *info)
 	return (0);
 }
 
+void	update_vent(t_data *info, int status, t_img img)
+{
+	void *xpm;
+
+	xpm = img.xpm;
+	print_img(info, xpm, info->e_pos.x, info->e_pos.y);
+	info->game_status = status;
+}
+
 int	update_collectible(t_data *info)
 {
 	info->frame += 1;
-	//ft_printf("frame = %d\n", info->frame);
-	if (info->frame == 100)
+	if (info->frame % 5000 == 0)
 	{
 		print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
 		if (info->player_direction == LEFT)
@@ -475,7 +483,13 @@ int	update_collectible(t_data *info)
 		else
 			print_img(info, info->player_idle_r.xpm, info->p_pos.x, info->p_pos.y);
 	}
-	if (info->frame >= 20000)
+	if (info->frame == 1 && info->game_status == COLLECTED)
+		update_vent(info, OPENING1, info->exit_opening1);
+	if (info->frame == 5000 && info->game_status == OPENING1)
+		update_vent(info, OPENING2, info->exit_opening2);
+	if (info->frame == 1 && info->game_status == OPENING2)
+		update_vent(info, OPENED, info->exit_opened);
+	if (info->frame > 10000)
 		info->frame = 0;
 	return (0);
 }
@@ -533,13 +547,15 @@ void	move_player(t_data *info, int x, int y)
 		info->p_pos.y += y;
 		info->movement_count += 1;
 		movement_counter(info);
-		if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
+		if (info->map.ct_collectible == 0 && info->game_status == IN_PROGRESS)
+			info->game_status = COLLECTED;
+				if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
 		{
 			print_img(info, info->win_banner.xpm, 0, info->map.rows / 2 - 1);
 			info->game_status = WON;
 			ft_printf("STATUS WON\n");
 		}
-		print_map(info->map.map_array);
+		//print_map(info->map.map_array);
 		//ft_printf("moves = %d\n", info->movement_count);
 		//ft_printf("collectible left = %d\n", info->map.ct_collectible);
 	}
