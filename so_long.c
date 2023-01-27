@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 14:00:18 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 14:04:07 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -485,6 +485,7 @@ void	replace_animation(t_data *info)
 
 void	player_animation(t_data *info, int x, int y)
 {
+	print_img(info, info->floor.xpm, info->p_pos.x + x, info->p_pos.y + y);
 	if (x == 1 || (x == 0 && info->player_direction == RIGHT))
 	{
 		if (info->p_pos.status == 1)
