@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/26 19:06:40 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 03:13:21 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,10 @@
 	# define KEY_A				97
 	# define KEY_S				115
 	# define KEY_D				100
+	# define KEY_UP				65362
+	# define KEY_RIGHT			65363
+	# define KEY_DOWN			65364
+	# define KEY_LEFT			65361
 
 	# define KEY_Q				113
 	# define KEY_ESC  			65307
@@ -35,8 +39,8 @@
 	# define KEY_ESC  			53
 #endif
 
-# define IMG_HEIGHT			32
-# define IMG_WIDTH			32
+# define IMG_HEIGHT			64
+# define IMG_WIDTH			64
 
 # define PLAYER_IDLE_L_XPM	"assets/sprites/player-idle-l.xpm"
 # define PLAYER_IDLE_R_XPM	"assets/sprites/player-idle-r.xpm"
@@ -44,15 +48,26 @@
 # define PLAYER_LEFT2_XPM	"assets/sprites/player-walk-l2.xpm"
 # define PLAYER_RIGHT1_XPM	"assets/sprites/player-walk-r1.xpm"
 # define PLAYER_RIGHT2_XPM	"assets/sprites/player-walk-r2.xpm"
+
 # define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
-# define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
+# define DEAD_XPM			"assets/sprites/dead-blood.xpm"
+
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
-# define CAMERA_XPM			"assets/sprites/camera.xpm"
-# define FLOOR_XPM			"assets/sprites/sussy-floor.xpm"
-# define WALL_XPM			"assets/sprites/sussy-wall4.xpm"
+# define EXIT_OPENING1_XPM	"assets/sprites/exit-opening-1.xpm"
+# define EXIT_OPENING2_XPM	"assets/sprites/exit-opening-2.xpm"
+# define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
+// # define CAMERA_XPM			"assets/sprites/camera.xpm"
+# define FLOOR_XPM			"assets/sprites/floor.xpm"
+# define WALL_XPM			"assets/sprites/wall.xpm"
 # define COUNTER_XPM		"assets/sprites/counter.xpm"
-# define WIN_BANNER_S_XPM	"assets/sprites/win-xs.xpm"
-# define WIN_BANNER_M_XPM	"assets/sprites/win-medium.xpm"
+
+# define WIN_BANNER_S1_XPM	"assets/sprites/win-small1.xpm"
+# define WIN_BANNER_S2_XPM	"assets/sprites/win-small2.xpm"
+# define WIN_BANNER_S3_XPM	"assets/sprites/win-small3.xpm"
+# define WIN_BANNER_S4_XPM	"assets/sprites/win-small4.xpm"
+# define WIN_BANNER_S5_XPM	"assets/sprites/win-small5.xpm"
+# define WIN_BANNER_S6_XPM	"assets/sprites/win-small6.xpm"
+# define WIN_BANNER_M1_XPM	"assets/sprites/win-medium1.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
@@ -118,6 +133,7 @@ typedef struct s_data
 	t_img	player_right1;
 	t_img	player_right2;
 	t_img	collectible;
+	t_img	dead;
 	t_img	exit;
 	t_img	floor;
 	t_img	wall;
