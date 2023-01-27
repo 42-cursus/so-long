@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 01:57:29 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/26 20:42:43 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -372,22 +372,11 @@ t_img	assign_xpm(t_data *info, char *filename)
 	return (sprite);
 }
 
-void	init_sprite_banner(t_data *info)
-{
-	if (info->map.columns < 8 && info->map.rows < 6)
-		info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
-	else
-		info->win_banner = assign_xpm(info, WIN_BANNER_M_XPM);
-
-}
-
-
-void	init_vars(t_data *info)
+void	init_sprite(t_data *info)
 {
 	info->game_status = IN_PROGRESS;
 	info->p_pos.status = 1;
 	info->player_direction = RIGHT;
-
 	info->player_idle_l = assign_xpm(info, PLAYER_IDLE_L_XPM);
 	info->player_idle_r = assign_xpm(info, PLAYER_IDLE_R_XPM);
 	info->player_right1 = assign_xpm(info, PLAYER_RIGHT1_XPM);
@@ -399,14 +388,15 @@ void	init_vars(t_data *info)
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
 	info->counter = assign_xpm(info, COUNTER_XPM);
+	info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
+	//if (info->map.columns < 8 && info->map.rows < 6)
+		//info->win_banner = assign_xpm(info, WIN_BANNER_S_XPM);
+	//else
+	//	info->win_banner = assign_xpm(info, WIN_BANNER_M_XPM);
+
+
 }
 
-void	init_sprite(t_data *info)
-{
-	init_vars(info);
-
-
-}
 void	movement_counter(t_data *info)
 {
 	char	*tmp;
@@ -473,6 +463,17 @@ int	update_collectible(t_data *info)
 		info->frame = 0;
 	return (0);
 }
+
+//int	update_collectible(t_data *info)
+//{
+//	info->frame++;
+//	ft_printf("frame = %d\n", info->frame);
+//	if (info->frame == 50)
+//		print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
+//	if (info->frame <= 60)
+//		info->frame = 0;
+//	return (0);
+//}
 
 void	player_animation(t_data *info, int x, int y)
 {
