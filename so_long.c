@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 15:21:32 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 15:42:47 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,10 @@ void	destroy_image(t_data *info)
 	mlx_destroy_image(info->mlx.ptr, info->player_right2.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_left1.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->player_left2.xpm);
-	mlx_destroy_image(info->mlx.ptr, info->collectible.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->collect_one.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->collect_two.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->collect_click.xpm);
+	mlx_destroy_image(info->mlx.ptr, info->collect_red.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit_closed.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit_opening1.xpm);
 	mlx_destroy_image(info->mlx.ptr, info->exit_opening2.xpm);
@@ -374,7 +377,7 @@ t_img	assign_xpm(t_data *info, char *filename)
 	return (sprite);
 }
 
-void	init_sprite_banner(t_data *info)
+void	init_win_banner(t_data *info)
 {
 	if (info->map.columns <= 6 || info->map.rows <= 5)
 		info->win_banner = assign_xpm(info, WIN_BANNER_S1_XPM);
@@ -382,19 +385,18 @@ void	init_sprite_banner(t_data *info)
 		info->win_banner = assign_xpm(info, WIN_BANNER_M1_XPM);
 }
 
-void	init_vars(t_data *info)
+void	init_sprite(t_data *info)
 {
-	info->game_status = IN_PROGRESS;
-	info->p_pos.status = 1;
-	info->player_direction = RIGHT;
-
 	info->player_idle_l = assign_xpm(info, PLAYER_IDLE_L_XPM);
 	info->player_idle_r = assign_xpm(info, PLAYER_IDLE_R_XPM);
 	info->player_right1 = assign_xpm(info, PLAYER_RIGHT1_XPM);
 	info->player_right2 = assign_xpm(info, PLAYER_RIGHT2_XPM);
 	info->player_left1 = assign_xpm(info, PLAYER_LEFT1_XPM);
 	info->player_left2 = assign_xpm(info, PLAYER_LEFT2_XPM);
-	info->collectible = assign_xpm(info, COLLECTIBLE1_XPM); // maybe not
+	info->collect_one = assign_xpm(info, COLLECT_ONEH_XPM);
+	info->collect_two = assign_xpm(info, COLLECT_TWOH_XPM);
+	info->collect_click = assign_xpm(info, COLLECT_CLICK_XPM);
+	info->collect_red = assign_xpm(info, COLLECT_RED_XPM);
 	info->dead = assign_xpm(info, DEAD_XPM);
 	info->exit_closed = assign_xpm(info, EXIT_CLOSED_XPM);
 	info->exit_opening1 = assign_xpm(info, EXIT_OPENING1_XPM);
@@ -403,7 +405,6 @@ void	init_vars(t_data *info)
 	info->floor = assign_xpm(info, FLOOR_XPM);
 	info->wall = assign_xpm(info, WALL_XPM);
 	info->counter = assign_xpm(info, COUNTER_XPM);
-	init_sprite_banner(info);
 }
 
 void	init_vars(t_data *info)

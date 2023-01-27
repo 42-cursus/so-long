@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 15:09:52 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 15:42:20 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,10 @@
 # define PLAYER_RIGHT1_XPM	"assets/sprites/player-walk-r1.xpm"
 # define PLAYER_RIGHT2_XPM	"assets/sprites/player-walk-r2.xpm"
 
-# define COLLECTIBLE1_XPM	"assets/sprites/collectible1.xpm"
-# define COLLECTIBLE2_XPM	"assets/sprites/collectible2.xpm"
-# define COLLECTIBLE3_XPM	"assets/sprites/collectible3.xpm"
-# define COLLECTIBLE4_XPM	"assets/sprites/collectible4.xpm"
-# define COLLECTIBLE5_XPM	"assets/sprites/collectible5.xpm"
-# define COLLECTIBLE6_XPM	"assets/sprites/collectible6.xpm"
-# define COLLECTIBLE7_XPM	"assets/sprites/collectible7.xpm"
-# define COLLECTIBLE8_XPM	"assets/sprites/collectible8.xpm"
-# define COLLECTIBLE9_XPM	"assets/sprites/collectible9.xpm"
+# define COLLECT_ONEH_XPM	"assets/sprites/collectible-onehand.xpm"
+# define COLLECT_TWOH_XPM	"assets/sprites/collectible-twohand.xpm"
+# define COLLECT_CLICK_XPM	"assets/sprites/collectible-click.xpm"
+# define COLLECT_RED_XPM	"assets/sprites/collectible-red.xpm"
 # define DEAD_XPM			"assets/sprites/dead-blood.xpm"
 
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"
@@ -148,7 +143,10 @@ typedef struct s_data
 	t_img	player_left2;
 	t_img	player_right1;
 	t_img	player_right2;
-	t_img	collectible;
+	t_img	collect_one;
+	t_img	collect_two;
+	t_img	collect_click;
+	t_img	collect_red;
 	t_img	dead;
 	t_img	exit_closed;
 	t_img	exit_opening1;
