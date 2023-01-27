@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 03:13:21 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 13:56:57 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,15 @@
 # define PLAYER_RIGHT1_XPM	"assets/sprites/player-walk-r1.xpm"
 # define PLAYER_RIGHT2_XPM	"assets/sprites/player-walk-r2.xpm"
 
-# define COLLECTIBLE_XPM	"assets/sprites/collectible.xpm"
+# define COLLECTIBLE1_XPM	"assets/sprites/collectible1.xpm"
+# define COLLECTIBLE2_XPM	"assets/sprites/collectible2.xpm"
+# define COLLECTIBLE3_XPM	"assets/sprites/collectible3.xpm"
+# define COLLECTIBLE4_XPM	"assets/sprites/collectible4.xpm"
+# define COLLECTIBLE5_XPM	"assets/sprites/collectible5.xpm"
+# define COLLECTIBLE6_XPM	"assets/sprites/collectible6.xpm"
+# define COLLECTIBLE7_XPM	"assets/sprites/collectible7.xpm"
+# define COLLECTIBLE8_XPM	"assets/sprites/collectible8.xpm"
+# define COLLECTIBLE9_XPM	"assets/sprites/collectible9.xpm"
 # define DEAD_XPM			"assets/sprites/dead-blood.xpm"
 
 # define EXIT_CLOSED_XPM	"assets/sprites/exit-closed.xpm"

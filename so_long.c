@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 13:46:42 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 13:58:06 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -391,7 +391,7 @@ void	init_vars(t_data *info)
 	info->player_right2 = assign_xpm(info, PLAYER_RIGHT2_XPM);
 	info->player_left1 = assign_xpm(info, PLAYER_LEFT1_XPM);
 	info->player_left2 = assign_xpm(info, PLAYER_LEFT2_XPM);
-	info->collectible = assign_xpm(info, COLLECTIBLE_XPM);
+	info->collectible = assign_xpm(info, COLLECTIBLE1_XPM); // maybe not
 	info->dead = assign_xpm(info, DEAD_XPM);
 	info->exit = assign_xpm(info, EXIT_CLOSED_XPM);
 	info->floor = assign_xpm(info, FLOOR_XPM);
@@ -481,7 +481,6 @@ void	replace_animation(t_data *info)
 		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
 		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
-
 }
 
 void	player_animation(t_data *info, int x, int y)
