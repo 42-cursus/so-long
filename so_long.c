@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 15:19:19 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 15:21:32 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -483,14 +483,14 @@ int	update_collectible(t_data *info)
 		else
 			print_img(info, info->player_idle_r.xpm, info->p_pos.x, info->p_pos.y);
 	}
-	if (info->frame == 1 && info->game_status == COLLECTED)
+	if (info->frame == 0 && info->game_status == COLLECTED)
 		update_vent(info, OPENING1, info->exit_opening1);
 	if (info->frame == 5000 && info->game_status == OPENING1)
 		update_vent(info, OPENING2, info->exit_opening2);
-	if (info->frame == 1 && info->game_status == OPENING2)
+	if (info->frame == 0 && info->game_status == OPENING2)
 		update_vent(info, OPENED, info->exit_opened);
 	if (info->frame > 10000)
-		info->frame = 0;
+		info->frame = -1;
 	return (0);
 }
 
