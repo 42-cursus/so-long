@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 16:26:51 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 16:55:05 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,13 +68,8 @@
 # define WALL_XPM			"assets/sprites/wall.xpm"
 # define COUNTER_XPM		"assets/sprites/counter.xpm"
 
-# define WIN_BANNER_S1_XPM	"assets/sprites/win-small1.xpm"
-# define WIN_BANNER_S2_XPM	"assets/sprites/win-small2.xpm"
-# define WIN_BANNER_S3_XPM	"assets/sprites/win-small3.xpm"
-# define WIN_BANNER_S4_XPM	"assets/sprites/win-small4.xpm"
-# define WIN_BANNER_S5_XPM	"assets/sprites/win-small5.xpm"
-# define WIN_BANNER_S6_XPM	"assets/sprites/win-small6.xpm"
-# define WIN_BANNER_M1_XPM	"assets/sprites/win-medium1.xpm"
+# define WIN_BANNER_S_XPM	"assets/sprites/win-small.xpm"
+# define WIN_BANNER_M_XPM	"assets/sprites/win-medium.xpm"
 
 # define PLAYER				'P'
 # define ESCAPE				'E'
