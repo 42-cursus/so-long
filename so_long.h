@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 16:55:05 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 17:44:19 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,31 +17,33 @@
 # include "mlx-mac/mlx.h"
 # include <fcntl.h>
 
-#ifdef __linux__
-	# define KEY_W				119
-	# define KEY_A				97
-	# define KEY_S				115
-	# define KEY_D				100
-	# define KEY_UP				65362
-	# define KEY_RIGHT			65363
-	# define KEY_DOWN			65364
-	# define KEY_LEFT			65361
+# ifdef __linux__
+#  define KEY_W				119
+#  define KEY_A				97
+#  define KEY_S				115
+#  define KEY_D				100
 
-	# define KEY_Q				113
-	# define KEY_ESC  			65307
-#else
-	# define KEY_W				13
-	# define KEY_A				0
-	# define KEY_S				1
-	# define KEY_D				2
-	# define KEY_UP				126
-	# define KEY_RIGHT			124
-	# define KEY_DOWN			125
-	# define KEY_LEFT			123
+#  define KEY_UP			65362
+#  define KEY_RIGHT			65363
+#  define KEY_DOWN			65364
+#  define KEY_LEFT			65361
 
-	# define KEY_Q				12
-	# define KEY_ESC  			53
-#endif
+#  define KEY_Q				113
+#  define KEY_ESC  			65307
+# else
+#  define KEY_W				13
+#  define KEY_A				0
+#  define KEY_S				1
+#  define KEY_D				2
+
+#  define KEY_UP				126
+#  define KEY_RIGHT			124
+#  define KEY_DOWN			125
+#  define KEY_LEFT			123
+
+#  define KEY_Q				12
+#  define KEY_ESC  			53
+# endif
 
 # define IMG_HEIGHT			64
 # define IMG_WIDTH			64
@@ -63,7 +65,7 @@
 # define EXIT_OPENING1_XPM	"assets/sprites/exit-opening-1.xpm"
 # define EXIT_OPENING2_XPM	"assets/sprites/exit-opening-2.xpm"
 # define EXIT_OPENED_XPM	"assets/sprites/exit-opened.xpm"
-// # define CAMERA_XPM			"assets/sprites/camera.xpm"
+
 # define FLOOR_XPM			"assets/sprites/floor.xpm"
 # define WALL_XPM			"assets/sprites/wall.xpm"
 # define COUNTER_XPM		"assets/sprites/counter.xpm"
@@ -93,7 +95,7 @@
 
 typedef struct s_map
 {
-	char	**map_array;
+	char	**array;
 	size_t	rows;
 	size_t	columns;
 	size_t	ct_player;
@@ -154,5 +156,40 @@ typedef struct s_data
 	t_img	win_banner;
 	char	game_status;
 }	t_data;
+
+void	free_map(t_data *info);
+void	destroy_image(t_data *info);
+int		free_memory(t_data *info);
+
+void	check_poi(t_data *info);
+void	get_poi_pos(t_data *info, int i, int j);
+void	count_poi(t_data *info);
+void	backtrack(t_data *info, int x, int y);
+void	copy_map(t_data *info);
+
+t_img	assign_xpm(t_data *info, char *filename);
+void	init_win_banner(t_data *info);
+void	init_sprite(t_data *info);
+void	init_vars(t_data *info);
+
+void	update_vent(t_data *info, int status, t_img img);
+void	update_collectible(t_data *info);
+int		update_sprite(t_data *info);
+void	replace_animation(t_data *info);
+void	player_animation(t_data *info, int x, int y);
+
+void	movement_counter(t_data *info);
+void	print_img(t_data *info, void *xpm, int x, int y);
+int		render_map(t_data *info);
+
+void	check_empty_line(t_data *info, int rows);
+void	init_map(t_data *info, char *arg, int rows);
+void	check_map_exist(t_data *info, char *arg);
+void	check_map(t_data *info, char *arg);
+
+void	move_player(t_data *info, int x, int y);
+int		get_key(int keycode, t_data *info);
+
+void	display_error(t_data *info, int error_type);
 
 #endif

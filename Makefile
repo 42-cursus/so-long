@@ -5,8 +5,8 @@
 #                                                     +:+ +:+         +:+      #
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/27 02:33:14 by croy             ###   ########lyon.fr    #
+#    Created: 2023/01/27 17:18:58 by croy              #+#    #+#              #
+#    Updated: 2023/01/27 17:19:00 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -83,7 +83,7 @@ UNAME := $(shell uname)
 
 NAME := so_long
 HEADER := so_long.h
-SRC := so_long.c
+SRC := animation.c free.c map.c parsing.c render_map.c init.c move.c so_long.c
 # SRC := print_key.c
 
 ifeq ($(UNAME),Linux)
