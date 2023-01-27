@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 03:38:50 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 13:46:42 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -474,21 +474,19 @@ int	update_collectible(t_data *info)
 	return (0);
 }
 
+void	replace_animation(t_data *info)
+{
+	print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
+	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'E')
+		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
+	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
+		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
+
+}
+
 void	player_animation(t_data *info, int x, int y)
 {
-	// int	dir;
-
-	// dir = -1;
-	// if (y == 1 || y == -1)
-	// {
-	// 	if (info->player_direction == LEFT)
-	// 		dir = LEFT;
-	// 		//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
-	// 	else
-	// 		dir = RIGHT;
-	// 		//print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
-	// }
-	if (x == 1 || info->player_direction == RIGHT)
+	if (x == 1 || (x == 0 && info->player_direction == RIGHT))
 	{
 		if (info->p_pos.status == 1)
 			print_img(info, info->player_right1.xpm, info->p_pos.x + x, info->p_pos.y + y);
@@ -496,7 +494,7 @@ void	player_animation(t_data *info, int x, int y)
 			print_img(info, info->player_right2.xpm, info->p_pos.x + x, info->p_pos.y + y);
 		info->player_direction = RIGHT;
 	}
-	if (x == -1 || info->player_direction == LEFT)
+	else if (x == -1 || (x == 0 && info->player_direction == LEFT))
 	{
 		if (info->p_pos.status == 1)
 			print_img(info, info->player_left1.xpm, info->p_pos.x + x, info->p_pos.y + y);
@@ -504,26 +502,8 @@ void	player_animation(t_data *info, int x, int y)
 			print_img(info, info->player_left2.xpm, info->p_pos.x + x, info->p_pos.y + y);
 		info->player_direction = LEFT;
 	}
-	//else
-	//	print_img(info, info->player_idle_r.xpm, info->p_pos.x, info->p_pos.y);
-	print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
-	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'E')
-		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
-	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
-		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
-	// if (info->game_status == WON)
-	// 	print_img(info, info->win_banner.xpm, 0, info->map.rows / 2 - 1);
-
+	replace_animation(info);
 	info->p_pos.status *= -1;
-
-		// need to wait a lil sec here
-	//while (!info->frame == 30)
-	//{
-	//	print_img(info, info->floor.xpm, info->p_pos.x + x, info->p_pos.y + y);
-	//	print_img(info, info->player_idle_r.xpm, info->p_pos.x + x, info->p_pos.y + y);
-
-	//}
-
 }
 void	move_player(t_data *info, int x, int y)
 {
