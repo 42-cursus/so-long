@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 15:42:20 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 16:26:51 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +132,7 @@ typedef struct s_data
 	int		player_direction;
 	int		movement_count;
 	int		frame;
+	int		collect_state;
 	t_map	map;
 	t_map	map_copy;
 	t_pos	p_pos;

@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 15:42:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 16:44:27 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -412,6 +412,7 @@ void	init_vars(t_data *info)
 	info->game_status = IN_PROGRESS;
 	info->p_pos.status = 1;
 	info->player_direction = RIGHT;
+	info->collect_state = 0;
 
 	init_sprite(info);
 	init_win_banner(info);
@@ -455,7 +456,7 @@ int	render_map(t_data *info)
 				if (info->map.map_array[y][x] == 'P')
 					print_img(info, info->player_idle_r.xpm, x, y);
 				else if (info->map.map_array[y][x] == 'C')
-					print_img(info, info->collectible.xpm, x, y);
+					print_img(info, info->collect_one.xpm, x, y);
 				else if (info->map.map_array[y][x] == 'E')
 					print_img(info, info->exit_closed.xpm, x, y);
 			}
@@ -476,11 +477,41 @@ void	update_vent(t_data *info, int status, t_img img)
 	info->game_status = status;
 }
 
-int	update_collectible(t_data *info)
+void	update_collectible(t_data *info)
+{
+	int	i;
+	int	j;
+
+	j = -1;
+	while (info->map.map_array[++j])
+	{
+		i = -1;
+		while (info->map.map_array[j][++i])
+		{
+			if (info->map.map_array[j][i] == 'C')
+			{
+				if (info->collect_state == 0)
+					print_img(info, info->collect_one.xpm, i, j);
+				else if (info->collect_state == 1)
+					print_img(info, info->collect_two.xpm, i, j);
+				else if (info->collect_state == 2)
+					print_img(info, info->collect_click.xpm, i, j);
+				else if (info->collect_state == 3)
+					print_img(info, info->collect_red.xpm, i, j);
+				info->collect_state++;
+				if (info->collect_state == 4)
+					info->collect_state = 0;
+			}
+		}
+	}
+}
+
+int	update_sprite(t_data *info)
 {
 	info->frame += 1;
 	if (info->frame % 5000 == 0)
 	{
+		update_collectible(info);
 		print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
 		if (info->player_direction == LEFT)
 			print_img(info, info->player_idle_l.xpm, info->p_pos.x, info->p_pos.y);
@@ -617,7 +648,7 @@ int	main(int argc, char **argv)
 
 	render_map(info);
 	info->frame = 0;
-	mlx_loop_hook(info->mlx.ptr, update_collectible, info);
+	mlx_loop_hook(info->mlx.ptr, update_sprite, info);
 	//mlx_loop_hook(info->mlx.ptr, render_map, info);
 	ft_printf("render sprite passed\n");
 
