@@ -6,7 +6,7 @@
 #    By: croy <croy@noreply42.invalid>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/10 13:33:54 by croy              #+#    #+#              #
-#    Updated: 2023/01/20 10:58:52 by croy             ###   ########lyon.fr    #
+#    Updated: 2023/01/27 02:33:14 by croy             ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
@@ -136,8 +136,9 @@ re: fclean
 	@$(MAKE) rsc
 	@$(MAKE) all
 
-debug: makefolder rsc $(LIBFT_NAME) $(OBJ)
-	${CC} $(FSANITIZE) ${CFLAGS} -o $(NAME) $(OBJ) $(LIBFT_NAME) $(MLX_NAME)
+debug: makefolder rsc $(LIBFT_NAME) $(OBJ) $(MLX_NAME)
+	$(AR) $(ARFLAGS) $(LIBFT_NAME) $(MLX_NAME) $(OBJ)
+	$(CC) $(CFLAGS) $(FSANITIZE) $(MLX_FLAGS) -o $(NAME) $(LIBFT_NAME) $(MLX_NAME)
 
 run :
 	make re
