@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/17 11:57:53 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 13:56:57 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 13:59:22 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,10 @@
 	# define KEY_A				0
 	# define KEY_S				1
 	# define KEY_D				2
+	# define KEY_UP				126
+	# define KEY_RIGHT			124
+	# define KEY_DOWN			125
+	# define KEY_LEFT			123
 
 	# define KEY_Q				12
 	# define KEY_ESC  			53
