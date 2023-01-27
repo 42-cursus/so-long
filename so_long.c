@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 03:28:19 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 03:38:50 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -352,7 +352,6 @@ void	check_map(t_data *info, char *arg)
 void	init_mlx(t_data *info)
 {
 	info->mlx.ptr = mlx_init();
-	// info->mlx.win = NULL;
 	info->mlx.win = mlx_new_window(info->mlx.ptr, \
 	info->map.columns * IMG_WIDTH, info->map.rows * IMG_HEIGHT, "so_long croy");
 	if (!info->mlx.win)
@@ -374,13 +373,11 @@ t_img	assign_xpm(t_data *info, char *filename)
 
 void	init_sprite_banner(t_data *info)
 {
-	if (info->map.columns <= 5 && info->map.rows < 6)
+	if (info->map.columns <= 6 || info->map.rows <= 5)
 		info->win_banner = assign_xpm(info, WIN_BANNER_S1_XPM);
 	else
 		info->win_banner = assign_xpm(info, WIN_BANNER_M1_XPM);
-
 }
-
 
 void	init_vars(t_data *info)
 {
@@ -409,6 +406,7 @@ void	init_sprite(t_data *info)
 
 
 }
+
 void	movement_counter(t_data *info)
 {
 	char	*tmp;
@@ -513,8 +511,8 @@ void	player_animation(t_data *info, int x, int y)
 		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
 		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
-	if (info->game_status == WON)
-		print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
+	// if (info->game_status == WON)
+	// 	print_img(info, info->win_banner.xpm, 0, info->map.rows / 2 - 1);
 
 	info->p_pos.status *= -1;
 
@@ -551,7 +549,7 @@ void	move_player(t_data *info, int x, int y)
 		movement_counter(info);
 		if (info->p_pos.x == info->e_pos.x && info->p_pos.y == info->e_pos.y && info->map.ct_collectible == 0)
 		{
-			print_img(info, info->win_banner.xpm, info->map.columns / 2 - 2, info->map.rows / 2 - 1);
+			print_img(info, info->win_banner.xpm, 0, info->map.rows / 2 - 1);
 			info->game_status = WON;
 			ft_printf("STATUS WON\n");
 		}
@@ -627,10 +625,11 @@ int	main(int argc, char **argv)
 }
 
 /* TODO
-- Loading bar for collectibles
+- Loading bar for collectibles ?
 - Animation for collectibles
 - Animation for vent
-- Animation for victory
+- Animation for victory ?
+- Rename functions
 - Check for dead, do not replace
 */
 
