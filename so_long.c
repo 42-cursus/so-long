@@ -6,9 +6,11 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 16:44:27 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 16:46:44 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
+
+// COMMENTED AND NOT NORMED
 
 #include "so_long.h"
 
