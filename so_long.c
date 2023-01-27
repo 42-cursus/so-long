@@ -6,7 +6,7 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/16 17:58:15 by croy              #+#    #+#             */
-/*   Updated: 2023/01/27 14:10:26 by croy             ###   ########lyon.fr   */
+/*   Updated: 2023/01/27 14:11:56 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -453,7 +453,7 @@ int	render_map(t_data *info)
 				else if (info->map.map_array[y][x] == 'C')
 					print_img(info, info->collectible.xpm, x, y);
 				else if (info->map.map_array[y][x] == 'E')
-					print_img(info, info->exit.xpm, x, y);
+					print_img(info, info->exit_closed.xpm, x, y);
 			}
 			x++;
 		}
@@ -484,7 +484,7 @@ void	replace_animation(t_data *info)
 {
 	print_img(info, info->floor.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'E')
-		print_img(info, info->exit.xpm, info->p_pos.x, info->p_pos.y);
+		print_img(info, info->exit_closed.xpm, info->p_pos.x, info->p_pos.y);
 	if (info->map.map_array[info->p_pos.y][info->p_pos.x] == 'D')
 		print_img(info, info->dead.xpm, info->p_pos.x, info->p_pos.y);
 }
